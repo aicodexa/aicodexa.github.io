@@ -1,0 +1,10 @@
+aicodex - Official Website Files
+Created & Owned by: Isuru Rathnayake
+
+1. Extract this ZIP file.
+2. Inside the folder, you will find:
+   - index.html
+   - style.css
+   - app.js
+   - apps/ (folder for your desktop software .zip/.exe files)
+3. Upload all these files to your GitHub repository (e.g. aicodex.github.io) to host live!
