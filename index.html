@@ -68,7 +68,7 @@
                 Ready-Made Samples & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Custom Desktop Apps</span>
             </h1>
             <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
-                Test our sample desktop apps, pick a base sample you like, and request custom modifications tailored to your business or personal workflow.
+                Preview screenshots, test our sample desktop apps, and request custom modifications tailored to your business or personal workflow.
             </p>
 
             <!-- Featured / Latest Sample Banner -->
@@ -92,7 +92,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-bold">Sample Applications</h2>
-                <p class="text-slate-400 text-sm mt-1">Download a sample to try, or click "Customize This Sample" to tailor it to your needs.</p>
+                <p class="text-slate-400 text-sm mt-1">Click any screenshot to preview full screen, download the sample, or request customization.</p>
             </div>
             <!-- Search Bar -->
             <div class="relative w-full md:w-72">
@@ -201,10 +201,10 @@
         <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
     </footer>
 
-    <!-- App Details & Release Notes Modal -->
-    <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
-            <button onclick="closeAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+    <!-- App Details & Full Screenshot Preview Modal -->
+    <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 relative shadow-2xl my-8">
+            <button onclick="closeAppModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xl font-bold transition">&times;</button>
             <div id="modalContent"></div>
         </div>
     </div>
