@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>codexa | Desktop Software & Tools by Isuru Rathnayake</title>
+    <title>aicodexa | Desktop Software & Custom Apps by Isuru Rathnayake</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -34,20 +34,20 @@
                         &lt;/&gt;
                     </div>
                     <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
-                        codexa
+                        aicodexa
                     </span>
                 </a>
                 <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
                     <a href="#home" class="hover:text-cyan-400 transition">Home</a>
                     <a href="#apps" class="hover:text-cyan-400 transition">Software</a>
-                    <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
+                    <a href="#custom-app" class="hover:text-cyan-400 transition">Order Custom App</a>
                     <a href="#about" class="hover:text-cyan-400 transition">Developer</a>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button id="themeAccentBtn" title="Switch Accent Color" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 transition text-xs font-semibold">
-                        🎨 Theme
+                    <button onclick="openCustomAppModal()" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
+                        Order App
                     </button>
-                    <a href="#apps" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-cyan-500/20">
+                    <a href="#apps" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
                         Explore Apps
                     </a>
                 </div>
@@ -68,7 +68,7 @@
                 Next-Gen Desktop Tools Built for <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Speed & Simplicity</span>
             </h1>
             <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
-                Download free, lightweight, and powerful desktop applications crafted by Isuru Rathnayake. No bloatware, pure performance.
+                Download free, lightweight, and powerful desktop applications crafted by Isuru Rathnayake — or request a custom app tailored to your exact needs.
             </p>
 
             <!-- Featured / Latest Release Banner -->
@@ -80,8 +80,8 @@
                 <a href="#apps" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition">
                     Browse All Software
                 </a>
-                <button onclick="openFeedbackModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold transition">
-                    Request / Report Bug
+                <button onclick="openCustomAppModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-semibold transition">
+                    Request a Custom App
                 </button>
             </div>
         </div>
@@ -115,40 +115,61 @@
         </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-            <h2 class="text-2xl sm:text-3xl font-bold">Frequently Asked Questions</h2>
-            <p class="text-slate-400 text-sm mt-1">Quick answers about installation, safety, and updates.</p>
-        </div>
-        <div class="space-y-3" id="faqContainer">
-            <div class="faq-item border border-slate-800 rounded-xl bg-slate-900/40 overflow-hidden">
-                <button class="faq-toggle w-full px-5 py-4 text-left font-semibold text-sm sm:text-base flex items-center justify-between hover:text-cyan-400 transition">
-                    <span>Windows SmartScreen warning එකක් ආවොත් මොකද කරන්නේ?</span>
-                    <span class="faq-icon text-cyan-400 text-lg">+</span>
-                </button>
-                <div class="faq-content hidden px-5 pb-4 text-slate-400 text-sm leading-relaxed border-t border-slate-800/50 pt-3">
-                    Independent developer apps වලට Microsoft code-signing certificate නැති නිසා Windows Defender SmartScreen පණිවිඩයක් පෙන්විය හැක. එහි <strong>"More info"</strong> ක්ලික් කර <strong>"Run anyway"</strong> තෝරන්න. සියලුම codexa ඇප් 100% ආරක්ෂිතයි.
-                </div>
+    <!-- Custom App Request Section -->
+    <section id="custom-app" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
+                    Custom Development
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Need a Custom App Built for You?</h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+                    Send your requirements directly to <strong class="text-white">Isuru Rathnayake</strong> via email. Include what your app should do, features you need, and your timeline.
+                </p>
             </div>
-            <div class="faq-item border border-slate-800 rounded-xl bg-slate-900/40 overflow-hidden">
-                <button class="faq-toggle w-full px-5 py-4 text-left font-semibold text-sm sm:text-base flex items-center justify-between hover:text-cyan-400 transition">
-                    <span>මේ ඇප් Install කරන්න ඕනෙද, නැත්නම් Portable ද?</span>
-                    <span class="faq-icon text-cyan-400 text-lg">+</span>
-                </button>
-                <div class="faq-content hidden px-5 pb-4 text-slate-400 text-sm leading-relaxed border-t border-slate-800/50 pt-3">
-                    බොහෝ ඇප් <strong>Portable (.zip)</strong> ලෙස ලබා දී ඇත. ZIP ෆයිල් එක Extract කර ඇතුළේ ඇති <code>.exe</code> ෆයිල් එක කෙලින්ම Run කළ හැක.
+
+            <form id="customAppForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+                        <input type="text" id="reqName" required placeholder="e.g. Kasun Perera" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email / Contact *</label>
+                        <input type="text" id="reqContact" required placeholder="e.g. kasun@mail.com or Phone" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
                 </div>
-            </div>
-            <div class="faq-item border border-slate-800 rounded-xl bg-slate-900/40 overflow-hidden">
-                <button class="faq-toggle w-full px-5 py-4 text-left font-semibold text-sm sm:text-base flex items-center justify-between hover:text-cyan-400 transition">
-                    <span>අලුත් Feature එකක් හෝ Bug එකක් ගැන දැනුම් දෙන්නේ කොහොමද?</span>
-                    <span class="faq-icon text-cyan-400 text-lg">+</span>
-                </button>
-                <div class="faq-content hidden px-5 pb-4 text-slate-400 text-sm leading-relaxed border-t border-slate-800/50 pt-3">
-                    පිටුවේ ඉහළ ඇති <strong>"Request / Report Bug"</strong> බටන් එක ක්ලික් කර ඔබගේ පණිවිඩය යොමු කළ හැක.
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">App Type / Platform</label>
+                        <select id="reqType" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+                            <option value="Windows Desktop App">Windows Desktop App</option>
+                            <option value="POS / Shop Management System">POS / Shop Management System</option>
+                            <option value="Automation / Utility Tool">Automation / Utility Tool</option>
+                            <option value="Hardware / LED Controller">Hardware / LED Controller</option>
+                            <option value="Other Custom Solution">Other Custom Solution</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Expected Timeline / Budget (Optional)</label>
+                        <input type="text" id="reqTimeline" placeholder="e.g. Within 2 weeks / Flexible" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
                 </div>
-            </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">App Requirements & Features *</label>
+                    <textarea id="reqDetails" rows="4" required placeholder="Describe the app you want built, key features, UI preferences, and how you plan to use it..." 
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
+                    Send App Request via Email
+                </button>
+            </form>
         </div>
     </section>
 
@@ -157,19 +178,19 @@
         <div class="max-w-4xl mx-auto bg-slate-900/50 border border-slate-800/80 rounded-2xl p-8 sm:p-10 text-center">
             <h3 class="text-2xl font-bold mb-3">Created & Maintained by Isuru Rathnayake</h3>
             <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
-                Welcome to <strong class="text-white">codexa</strong>. Every application listed here is independently designed, developed, and tested to solve real-world desktop workflow challenges. Stay tuned for regular updates and new tools.
+                Welcome to <strong class="text-white">aicodexa</strong>. Every application listed here is independently designed, developed, and tested to solve real-world desktop workflow challenges. Need something custom? Share your requirements and let's build it.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
                 <a href="https://github.com" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">GitHub</a>
                 <a href="https://youtube.com" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">YouTube</a>
-                <button onclick="openFeedbackModal()" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition">Contact Developer</button>
+                <button onclick="openCustomAppModal()" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition">Request Custom App</button>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm">
-        <p>&copy; <span id="year"></span> <strong class="text-slate-300">codexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
     </footer>
 
     <!-- App Details & Release Notes Modal -->
@@ -180,23 +201,37 @@
         </div>
     </div>
 
-    <!-- Feedback / Bug Report Modal -->
-    <div id="feedbackModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
-            <button onclick="closeFeedbackModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
-            <h3 class="text-xl font-bold mb-1">Send Feedback / Report Bug</h3>
-            <p class="text-slate-400 text-xs mb-4">Direct message to Isuru Rathnayake (codexa)</p>
-            <form id="feedbackForm" class="space-y-3">
+    <!-- Custom App Request Quick Modal -->
+    <div id="customAppModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 relative shadow-2xl my-8">
+            <button onclick="closeCustomAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+            <h3 class="text-xl font-bold mb-1">Request a Custom App</h3>
+            <p class="text-slate-400 text-xs mb-4">Send your app requirements to Isuru Rathnayake (aicodexa)</p>
+            <form id="modalCustomAppForm" class="space-y-3">
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1">App Name / Topic</label>
-                    <input type="text" id="fbSubject" required placeholder="e.g. AI Video Grabber / New App Idea" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    <label class="block text-xs text-slate-400 mb-1">Your Name *</label>
+                    <input type="text" id="mReqName" required placeholder="Your name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1">Message</label>
-                    <textarea id="fbMessage" rows="3" required placeholder="Describe your issue or feature request..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"></textarea>
+                    <label class="block text-xs text-slate-400 mb-1">Your Email / Phone *</label>
+                    <input type="text" id="mReqContact" required placeholder="Email or phone number" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">App Type</label>
+                    <select id="mReqType" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+                        <option value="Windows Desktop App">Windows Desktop App</option>
+                        <option value="POS / Shop Management System">POS / Shop Management System</option>
+                        <option value="Automation / Utility Tool">Automation / Utility Tool</option>
+                        <option value="Hardware / LED Controller">Hardware / LED Controller</option>
+                        <option value="Other Custom Solution">Other Custom Solution</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Requirements & Details *</label>
+                    <textarea id="mReqDetails" rows="3" required placeholder="Tell us what features you need..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"></textarea>
                 </div>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
-                    Send via Email Client
+                    Send via Email
                 </button>
             </form>
         </div>
