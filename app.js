@@ -1,5 +1,5 @@
 // ==========================================
-// 1. ඔයාගේ Email එක මෙතනට දාන්න (Feedback ලැබෙන්න)
+// 1. ඔයාගේ Email එක මෙතනට දාන්න (Custom App Requests ලැබෙන්න)
 // ==========================================
 const developerEmail = "dilan.96ghost@gmail.com";
 
@@ -19,7 +19,7 @@ const myApps = [
         featured: true,
         description: "Fast multi-quality video downloader with a clean dark interface and instant link detection.",
         downloadLink: "apps/ai_vidgrab.zip",
-        mirrorLink: "", // අවශ්‍ය නම් Google Drive / GitHub Release mirror link එකක් දාන්න
+        mirrorLink: "",
         changelog: [
             "Added 4K & 1080p MP4 direct merge support",
             "Improved download speed & progress bar UI",
@@ -198,40 +198,56 @@ function closeAppModal() {
     modal.classList.remove('flex');
 }
 
-// FAQ Accordion
-document.querySelectorAll('.faq-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector('.faq-icon');
-        content.classList.toggle('hidden');
-        icon.textContent = content.classList.contains('hidden') ? '+' : '−';
-    });
-});
-
-// Feedback Modal
-function openFeedbackModal() {
-    const modal = document.getElementById('feedbackModal');
+// Custom App Modal
+function openCustomAppModal() {
+    const modal = document.getElementById('customAppModal');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 }
 
-function closeFeedbackModal() {
-    const modal = document.getElementById('feedbackModal');
+function closeCustomAppModal() {
+    const modal = document.getElementById('customAppModal');
     modal.classList.add('hidden');
     modal.classList.remove('flex');
 }
 
-document.getElementById('feedbackForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent("[codexa] " + document.getElementById('fbSubject').value);
-    const body = encodeURIComponent(document.getElementById('fbMessage').value);
+function sendCustomAppEmail(name, contact, appType, timeline, details) {
+    const subject = encodeURIComponent(`[aicodexa Custom App Request] ${appType} - ${name}`);
+    const body = encodeURIComponent(
+        `Hello Isuru Rathnayake (aicodexa),\n\n` +
+        `A customer has submitted a custom app request:\n\n` +
+        `Name: ${name}\n` +
+        `Contact (Email/Phone): ${contact}\n` +
+        `App Type: ${appType}\n` +
+        `Timeline / Budget: ${timeline || "Not specified"}\n\n` +
+        `Requirements & Details:\n${details}\n`
+    );
     window.location.href = `mailto:${developerEmail}?subject=${subject}&body=${body}`;
-    closeFeedbackModal();
+}
+
+// Section Form Submit
+document.getElementById('customAppForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendCustomAppEmail(
+        document.getElementById('reqName').value.trim(),
+        document.getElementById('reqContact').value.trim(),
+        document.getElementById('reqType').value,
+        document.getElementById('reqTimeline').value.trim(),
+        document.getElementById('reqDetails').value.trim()
+    );
 });
 
-// Accent Color Switcher (Cyan <-> Emerald)
-document.getElementById('themeAccentBtn').addEventListener('click', () => {
-    document.body.classList.toggle('theme-emerald');
+// Modal Form Submit
+document.getElementById('modalCustomAppForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendCustomAppEmail(
+        document.getElementById('mReqName').value.trim(),
+        document.getElementById('mReqContact').value.trim(),
+        document.getElementById('mReqType').value,
+        "",
+        document.getElementById('mReqDetails').value.trim()
+    );
+    closeCustomAppModal();
 });
 
 // Initial Render
