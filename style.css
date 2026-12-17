@@ -10,7 +10,7 @@ html {
 }
 
 .app-card {
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.45));
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.48));
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -25,62 +25,17 @@ html {
     box-shadow: inset 0 1px 0 0 rgba(34, 211, 238, 0.16);
 }
 
-/* Animated Ambient Background */
+/* Slow Abstract Network Background */
 .animated-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.9) 0%, #020617 70%);
+    background: linear-gradient(180deg, #030712 0%, #020617 100%);
 }
 
-.bg-grid {
-    position: absolute;
-    inset: -100%;
-    background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-    background-size: 48px 48px;
-    animation: gridDrift 28s linear infinite;
-}
-
-.bg-orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(95px);
-    opacity: 0.35;
-    will-change: transform;
-}
-
-.orb-1 {
-    width: 420px;
-    height: 420px;
-    top: -120px;
-    left: -100px;
-    background: rgba(6, 182, 212, 0.45);
-    animation: orbFloatOne 16s ease-in-out infinite alternate;
-}
-
-.orb-2 {
-    width: 480px;
-    height: 480px;
-    top: 35%;
-    right: -140px;
-    background: rgba(37, 99, 235, 0.38);
-    animation: orbFloatTwo 20s ease-in-out infinite alternate;
-}
-
-.orb-3 {
-    width: 360px;
-    height: 360px;
-    bottom: -120px;
-    left: 25%;
-    background: rgba(14, 165, 233, 0.32);
-    animation: orbFloatThree 18s ease-in-out infinite alternate;
-}
-
-.bg-particles {
+.bg-network {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -88,25 +43,14 @@ html {
     pointer-events: none;
 }
 
-/* Scanner Bar Effect */
-.bg-scanner {
+.bg-vignette {
     position: absolute;
-    left: 0;
-    right: 0;
-    height: 110px;
-    background: linear-gradient(
-        to bottom,
-        rgba(34, 211, 238, 0) 0%,
-        rgba(34, 211, 238, 0.08) 50%,
-        rgba(34, 211, 238, 0) 100%
-    );
-    border-top: 1px solid rgba(34, 211, 238, 0.16);
-    box-shadow: 0 0 28px rgba(6, 182, 212, 0.12);
-    animation: scannerSweep 9s ease-in-out infinite;
-    will-change: transform;
+    inset: 0;
+    background: radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.06) 0%, rgba(2, 6, 23, 0.85) 75%);
+    pointer-events: none;
 }
 
-/* Keep main sections & modal above animated background */
+/* Keep main sections & modal above background */
 body > nav,
 body > section,
 body > main,
@@ -122,63 +66,4 @@ body > section,
 body > main,
 body > footer {
     z-index: 1;
-}
-
-@keyframes gridDrift {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-    100% {
-        transform: translate3d(48px, 48px, 0);
-    }
-}
-
-@keyframes orbFloatOne {
-    0% {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    100% {
-        transform: translate3d(90px, 70px, 0) scale(1.12);
-    }
-}
-
-@keyframes orbFloatTwo {
-    0% {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    100% {
-        transform: translate3d(-100px, -60px, 0) scale(1.08);
-    }
-}
-
-@keyframes orbFloatThree {
-    0% {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    100% {
-        transform: translate3d(70px, -80px, 0) scale(1.15);
-    }
-}
-
-@keyframes scannerSweep {
-    0% {
-        transform: translate3d(0, -140px, 0);
-        opacity: 0.4;
-    }
-    50% {
-        opacity: 0.9;
-    }
-    100% {
-        transform: translate3d(0, calc(100vh + 140px), 0);
-        opacity: 0.4;
-    }
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    .bg-grid,
-    .bg-orb,
-    .bg-scanner {
-        animation: none;
-    }
 }
