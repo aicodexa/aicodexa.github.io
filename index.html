@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>aicodexa | Custom Software & Starter Apps by Isuru Rathnayake</title>
+    <title>aicodexa | Downloads & Custom Software by Isuru Rathnayake</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -25,14 +25,10 @@
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
 
-    <!-- Animated Background Layer (Grid + Orbs + Particles + Scanner Bar) -->
+    <!-- Slow Abstract Network Background Layer -->
     <div class="animated-bg" aria-hidden="true">
-        <div class="bg-grid"></div>
-        <div class="bg-orb orb-1"></div>
-        <div class="bg-orb orb-2"></div>
-        <div class="bg-orb orb-3"></div>
-        <canvas id="particleCanvas" class="bg-particles"></canvas>
-        <div class="bg-scanner"></div>
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
     </div>
 
     <!-- Navbar -->
@@ -49,7 +45,7 @@
                 </a>
                 <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
                     <a href="#home" class="hover:text-cyan-400 transition">Home</a>
-                    <a href="#apps" class="hover:text-cyan-400 transition">Sample Apps</a>
+                    <a href="downloads.html" class="hover:text-cyan-400 transition">Downloads</a>
                     <a href="#custom-app" class="hover:text-cyan-400 transition">Custom Development</a>
                     <a href="#about" class="hover:text-cyan-400 transition">Developer</a>
                 </div>
@@ -57,8 +53,8 @@
                     <a href="#custom-app" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
                         Order App
                     </a>
-                    <a href="#apps" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
-                        Explore Samples
+                    <a href="downloads.html" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                        Downloads
                     </a>
                 </div>
             </div>
@@ -67,8 +63,6 @@
 
     <!-- Hero Section -->
     <section id="home" class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-        
         <div class="max-w-4xl mx-auto text-center relative z-10">
             <!-- Live Date, Time, Timezone & Visitor Count Bar -->
             <div class="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-2 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 mb-6">
@@ -90,20 +84,20 @@
                 Independent Software Studio by Isuru Rathnayake
             </div>
             <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                Ready-Made Samples & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Custom Desktop Apps</span>
+                Latest Releases & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Custom Desktop Apps</span>
             </h1>
             <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
-                Test our sample desktop apps, pick a base sample you like, and request custom modifications tailored to your business or personal workflow.
+                Check out recently added software builds on the home page, open the full Downloads page for everything available, or request custom modifications.
             </p>
 
-            <!-- Featured / Latest Sample Banner -->
-            <div id="latestBanner" class="max-w-xl mx-auto mb-10 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+            <!-- Featured / Latest Release Banner -->
+            <div id="latestBanner" class="max-w-xl mx-auto mb-10 p-3.5 rounded-2xl bg-slate-900/85 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
                 <!-- Populated dynamically via app.js -->
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#apps" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition">
-                    Browse Sample Apps
+                <a href="downloads.html" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition">
+                    Downloads
                 </a>
                 <a href="#custom-app" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-semibold transition">
                     Customize & Order App
@@ -112,64 +106,39 @@
         </div>
     </section>
 
-    <!-- Sample Apps Section -->
-    <section id="apps" class="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+    <!-- Recently Added Apps Section (Limited on Home Page) -->
+    <section id="latest-apps" class="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
                 <div class="flex items-center gap-3 flex-wrap">
-                    <h2 class="text-2xl sm:text-3xl font-bold">Sample Applications</h2>
-                    <span id="sampleCountBadge" class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold">
-                        0 Samples
+                    <h2 class="text-2xl sm:text-3xl font-bold">Recently Added</h2>
+                    <span id="homeCountBadge" class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold">
+                        Latest
                     </span>
                 </div>
-                <p class="text-slate-400 text-sm mt-1">Download a sample to try, open its dedicated info page with screenshot, or customize it.</p>
+                <p class="text-slate-400 text-sm mt-1">Showing recently added builds here. Open Downloads to view and download all available items.</p>
             </div>
-
-            <!-- Search & Sort Controls -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
-                <div class="relative w-full sm:w-60">
-                    <input type="text" id="searchInput" placeholder="Search sample apps..." 
-                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
-                </div>
-                <select id="sortSelect" aria-label="Sort sample apps"
-                    class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition">
-                    <option value="featured">Sort: Featured</option>
-                    <option value="newest">Newest Release</option>
-                    <option value="name-asc">Name (A–Z)</option>
-                    <option value="size-desc">Size (Largest First)</option>
-                    <option value="popular">Most Clicked</option>
-                </select>
-                <button type="button" id="clearFiltersBtn"
-                    class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition">
-                    Reset
-                </button>
-            </div>
+            <a href="downloads.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
+                View All Downloads →
+            </a>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div id="categoryTabs" class="flex flex-wrap items-center gap-2 mb-8">
-            <button type="button" data-category="All" class="cat-btn active px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">All</button>
-            <button type="button" data-category="Windows Tools" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Windows Tools</button>
-            <button type="button" data-category="AI & Media" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">AI & Media</button>
-            <button type="button" data-category="Hardware & LED" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Hardware & LED</button>
-        </div>
-
-        <!-- Dynamic Apps Grid -->
-        <div id="appsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Apps loaded automatically from app.js -->
+        <!-- Dynamic Recent Apps Grid -->
+        <div id="homeAppsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated automatically from app.js -->
         </div>
     </section>
 
     <!-- Custom Development Section -->
     <section id="custom-app" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
+        <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
             <div class="text-center mb-8">
                 <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
                     Custom Development
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Custom App & Sample Modification Request</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Custom App & Modification Request</h2>
                 <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
-                    Select one of our sample apps to customize, or start a fresh app from scratch. Your request goes straight to <strong class="text-white">Isuru Rathnayake</strong> via email.
+                    Pick an existing app as a base to customize, or start a fresh app from scratch. Your request goes straight to <strong class="text-white">Isuru Rathnayake</strong> via email.
                 </p>
             </div>
 
@@ -189,16 +158,16 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Base Sample to Modify (Optional)</label>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Base App to Modify (Optional)</label>
                         <select id="reqSample" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
                             <option value="None (Build a Brand New App)">None (Build a Brand New App)</option>
-                            <!-- Sample options populated automatically from app.js -->
+                            <!-- App options populated automatically from app.js -->
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 mb-1.5">Project Type</label>
                         <select id="reqType" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
-                            <option value="Modify Selected Sample App">Modify Selected Sample App</option>
+                            <option value="Modify Selected App">Modify Selected App</option>
                             <option value="Custom Windows Desktop App">Custom Windows Desktop App</option>
                             <option value="Shop POS & Inventory System">Shop POS & Inventory System</option>
                             <option value="Automation / Utility Tool">Automation / Utility Tool</option>
@@ -215,7 +184,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Changes Needed / App Requirements *</label>
-                    <textarea id="reqDetails" rows="4" required placeholder="Tell us what changes you want on the chosen sample (branding, features, fields, reports) or describe your new app idea..." 
+                    <textarea id="reqDetails" rows="4" required placeholder="Tell us what changes you want on the chosen app (branding, features, fields, reports) or describe your new app idea..." 
                         class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition"></textarea>
                 </div>
 
@@ -244,15 +213,15 @@
 
     <!-- About / Developer Section -->
     <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
-        <div class="max-w-4xl mx-auto bg-slate-900/50 border border-slate-800/80 rounded-2xl p-8 sm:p-10 text-center">
+        <div class="max-w-4xl mx-auto bg-slate-900/55 border border-slate-800/80 rounded-2xl p-8 sm:p-10 text-center">
             <h3 class="text-2xl font-bold mb-3">Created & Maintained by Isuru Rathnayake</h3>
             <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
-                Welcome to <strong class="text-white">aicodexa</strong>. We build practical sample desktop tools and customize them for growing businesses, shops, and creators who want reliable software without heavy overhead.
+                Welcome to <strong class="text-white">aicodexa</strong>. We build practical desktop tools and customize them for growing businesses, shops, and creators who want reliable software without heavy overhead.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">GitHub</a>
                 <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">YouTube</a>
-                <a href="#custom-app" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition">Go to Custom Development</a>
+                <a href="downloads.html" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition">Open Downloads</a>
             </div>
         </div>
     </section>
