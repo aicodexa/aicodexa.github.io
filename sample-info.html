@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Info & Screenshot | aicodexa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Animated Background Layer -->
+    <div class="animated-bg" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+        <canvas id="particleCanvas" class="bg-particles"></canvas>
+        <div class="bg-scanner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html#home" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        aicodexa
+                    </span>
+                </a>
+                <div class="flex items-center gap-3">
+                    <a href="index.html#apps" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        ← Back to Samples
+                    </a>
+                    <a id="navCustomizeLink" href="index.html#custom-app" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                        Customize App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Sample Info Content -->
+    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
+        <!-- Live Date, Time, Timezone & Visitor Count Bar -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="liveDateDisplay" class="font-medium text-white">--</span>
+                <span id="liveTimeDisplay" class="font-mono text-cyan-400">--:--:--</span>
+                <span id="liveTzDisplay" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">TZ</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-slate-400">Visitors:</span>
+                <strong id="visitorCountDisplay" class="font-mono text-cyan-300">...</strong>
+            </div>
+        </div>
+
+        <div id="sampleInfoContainer" class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl">
+            <!-- Populated dynamically via app.js -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
