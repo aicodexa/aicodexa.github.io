@@ -1,8 +1,9 @@
 // ==========================================
-// 1. ඔයාගේ Email, WhatsApp & Visitor Counter Key මෙතනට දාන්න
+// 1. ඔයාගේ Contact, WhatsApp & Visitor Counter Key මෙතනට දාන්න
 // ==========================================
 const developerEmail = "dilan.96ghost@gmail.com";
-const developerWhatsApp = "94772007740"; // e.g. "94771234567" (country code without +; leave empty to open WhatsApp share)
+const developerPhone = "+94 77 2 007740";
+const developerWhatsApp = "94772007740"; // country code without +
 const visitorCounterNamespace = "aicodexa_isuru_rathnayake_site";
 const visitorCounterKey = "total_visits";
 const homeLatestLimit = 3; // මුල් පිටුවේ පෙන්වන අලුත් apps ගණන
@@ -10,7 +11,6 @@ const homeLatestLimit = 3; // මුල් පිටුවේ පෙන්වන
 // ==========================================
 // 2. ඔයාගේ Apps මෙතනට එකතු කරන්න (FULL ACCESS)
 // ==========================================
-// latestOnHome: true දැමූ ඒවා හෝ අලුත්ම ඒවා home page එකේ පෙන්වයි
 const myApps = [
     {
         id: 1,
@@ -98,6 +98,8 @@ const latestBanner = document.getElementById('latestBanner');
 const reqSampleSelect = document.getElementById('reqSample');
 const reqTypeSelect = document.getElementById('reqType');
 const formStatusMsg = document.getElementById('formStatusMsg');
+const shareStatusMsg = document.getElementById('shareStatusMsg');
+const connectStatusMsg = document.getElementById('connectStatusMsg');
 const copyRequestBtn = document.getElementById('copyRequestBtn');
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const whatsappShareBtn = document.getElementById('whatsappShareBtn');
@@ -132,6 +134,52 @@ function parseSizeToMb(sizeStr) {
     if (unit === "GB") return val * 1024;
     if (unit === "KB") return val / 1024;
     return val;
+}
+
+// Auto-detect Site Home URL for Sharing
+function getHomeUrl() {
+    try {
+        const url = new URL(window.location.href);
+        const dirPath = url.pathname.endsWith("/")
+            ? url.pathname
+            : url.pathname.substring(0, url.pathname.lastIndexOf("/") + 1);
+        return `${url.origin}${dirPath}index.html`;
+    } catch {
+        return window.location.href;
+    }
+}
+
+function notifyShareStatus(msg) {
+    if (shareStatusMsg) shareStatusMsg.textContent = msg;
+    if (connectStatusMsg) connectStatusMsg.textContent = msg;
+    if (formStatusMsg) formStatusMsg.textContent = msg;
+}
+
+async function shareHomeLink() {
+    const homeUrl = getHomeUrl();
+    const shareTitle = "aicodexa | Custom Software & Downloads by Isuru Rathnayake";
+    const shareText = `Check out aicodexa: ${homeUrl}`;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: shareTitle,
+                text: shareTitle,
+                url: homeUrl
+            });
+            notifyShareStatus(`Shared home link: ${homeUrl}`);
+            return;
+        } catch (err) {
+            if (err && err.name === "AbortError") {
+                notifyShareStatus("Share cancelled.");
+                return;
+            }
+        }
+    }
+
+    copyToClipboard(homeUrl, `Home link copied: ${homeUrl}`);
+    notifyShareStatus(`Home link copied: ${homeUrl}`);
+    void shareText;
 }
 
 // Auto-Detect Date, Time & Time Zone
@@ -292,7 +340,7 @@ function applyQueryPrefill() {
     }
 }
 
-// Select an App & Navigate/Scroll to Custom Development Section
+// Select an App & Navigate/Scroll to Custom Development Form
 function selectAppForCustomization(appName, appVersion, appId = null, redirectIfNeeded = false) {
     if (appId !== null) {
         recordAppAction(appId, "customize");
@@ -300,7 +348,7 @@ function selectAppForCustomization(appName, appVersion, appId = null, redirectIf
     const label = `${appName} (${appVersion})`;
 
     if (redirectIfNeeded || !document.getElementById('custom-app')) {
-        const target = `index.html?app=${encodeURIComponent(label)}&type=${encodeURIComponent("Modify Selected App")}#custom-app`;
+        const target = `custom-development.html?app=${encodeURIComponent(label)}&type=${encodeURIComponent("Modify Selected App")}`;
         window.location.href = target;
         return;
     }
@@ -631,7 +679,10 @@ function setFormStatus(msg) {
 function copyToClipboard(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
-            .then(() => setFormStatus(successMsg))
+            .then(() => {
+                setFormStatus(successMsg);
+                if (connectStatusMsg) connectStatusMsg.textContent = successMsg;
+            })
             .catch(() => fallbackCopy(text, successMsg));
     } else {
         fallbackCopy(text, successMsg);
@@ -648,10 +699,19 @@ function fallbackCopy(text, successMsg) {
     try {
         document.execCommand('copy');
         setFormStatus(successMsg);
+        if (connectStatusMsg) connectStatusMsg.textContent = successMsg;
     } catch {
         setFormStatus("Could not copy automatically. Please copy manually.");
     }
     document.body.removeChild(ta);
+}
+
+function copyPhoneNumber() {
+    copyToClipboard(developerPhone, `Copied mobile number: ${developerPhone}`);
+}
+
+function copyDeveloperEmailDirect() {
+    copyToClipboard(developerEmail, `Copied email: ${developerEmail}`);
 }
 
 if (copyRequestBtn) {
