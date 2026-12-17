@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sample Info & Screenshot | aicodexa</title>
+    <title>App Details & Screenshot | aicodexa</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -25,14 +25,10 @@
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
 
-    <!-- Animated Background Layer -->
+    <!-- Slow Abstract Network Background Layer -->
     <div class="animated-bg" aria-hidden="true">
-        <div class="bg-grid"></div>
-        <div class="bg-orb orb-1"></div>
-        <div class="bg-orb orb-2"></div>
-        <div class="bg-orb orb-3"></div>
-        <canvas id="particleCanvas" class="bg-particles"></canvas>
-        <div class="bg-scanner"></div>
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
     </div>
 
     <!-- Navbar -->
@@ -48,10 +44,10 @@
                     </span>
                 </a>
                 <div class="flex items-center gap-3">
-                    <a href="index.html#apps" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
-                        ← Back to Samples
+                    <a href="downloads.html" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        ← Downloads
                     </a>
-                    <a id="navCustomizeLink" href="index.html#custom-app" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                    <a href="index.html#custom-app" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
                         Customize App
                     </a>
                 </div>
@@ -59,7 +55,7 @@
         </div>
     </nav>
 
-    <!-- Main Sample Info Content -->
+    <!-- Main App Info Content -->
     <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
         <!-- Live Date, Time, Timezone & Visitor Count Bar -->
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs text-slate-300">
