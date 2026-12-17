@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>aicodexa | Downloads & Custom Software by Isuru Rathnayake</title>
+    <title>aicodexa | Home & Custom Software by Isuru Rathnayake</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -35,7 +35,7 @@
     <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <a href="#home" class="flex items-center gap-2.5">
+                <a href="index.html" class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
                         &lt;/&gt;
                     </div>
@@ -43,18 +43,18 @@
                         aicodexa
                     </span>
                 </a>
-                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                    <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" class="text-cyan-400 font-semibold transition">Home</a>
                     <a href="downloads.html" class="hover:text-cyan-400 transition">Downloads</a>
-                    <a href="#custom-app" class="hover:text-cyan-400 transition">Custom Development</a>
-                    <a href="#about" class="hover:text-cyan-400 transition">Developer</a>
+                    <a href="custom-development.html" class="hover:text-cyan-400 transition">Custom Development</a>
+                    <a href="connect-us.html" class="hover:text-cyan-400 transition">Connect Us</a>
                 </div>
-                <div class="flex items-center gap-3">
-                    <a href="#custom-app" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="shareHomeLink()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        Share
+                    </button>
+                    <a href="custom-development.html" class="px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
                         Order App
-                    </a>
-                    <a href="downloads.html" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
-                        Downloads
                     </a>
                 </div>
             </div>
@@ -87,21 +87,26 @@
                 Latest Releases & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Custom Desktop Apps</span>
             </h1>
             <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
-                Check out recently added software builds on the home page, open the full Downloads page for everything available, or request custom modifications.
+                Check out recently added software builds on the home page, open Downloads for everything available, or submit a custom development request.
             </p>
 
             <!-- Featured / Latest Release Banner -->
-            <div id="latestBanner" class="max-w-xl mx-auto mb-10 p-3.5 rounded-2xl bg-slate-900/85 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+            <div id="latestBanner" class="max-w-xl mx-auto mb-8 p-3.5 rounded-2xl bg-slate-900/85 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
                 <!-- Populated dynamically via app.js -->
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="downloads.html" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition">
+            <p id="shareStatusMsg" class="text-xs text-cyan-400 mb-4 min-h-[1rem]"></p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <a href="downloads.html" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition">
                     Downloads
                 </a>
-                <a href="#custom-app" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-semibold transition">
-                    Customize & Order App
+                <a href="custom-development.html" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-semibold transition">
+                    Custom Development
                 </a>
+                <button type="button" onclick="shareHomeLink()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">
+                    Share Site Link
+                </button>
             </div>
         </div>
     </section>
@@ -129,14 +134,14 @@
         </div>
     </section>
 
-    <!-- Custom Development Section -->
+    <!-- Custom Development Form Section (Kept on Home Page as well) -->
     <section id="custom-app" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
         <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
             <div class="text-center mb-8">
                 <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
                     Custom Development
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Custom App & Modification Request</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Customer Development Application</h2>
                 <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
                     Pick an existing app as a base to customize, or start a fresh app from scratch. Your request goes straight to <strong class="text-white">Isuru Rathnayake</strong> via email.
                 </p>
@@ -211,23 +216,8 @@
         </div>
     </section>
 
-    <!-- About / Developer Section -->
-    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
-        <div class="max-w-4xl mx-auto bg-slate-900/55 border border-slate-800/80 rounded-2xl p-8 sm:p-10 text-center">
-            <h3 class="text-2xl font-bold mb-3">Created & Maintained by Isuru Rathnayake</h3>
-            <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
-                Welcome to <strong class="text-white">aicodexa</strong>. We build practical desktop tools and customize them for growing businesses, shops, and creators who want reliable software without heavy overhead.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">GitHub</a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">YouTube</a>
-                <a href="downloads.html" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition">Open Downloads</a>
-            </div>
-        </div>
-    </section>
-
     <!-- Footer -->
-    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm">
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
         <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
     </footer>
 
