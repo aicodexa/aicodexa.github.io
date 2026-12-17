@@ -91,22 +91,42 @@
     <section id="apps" class="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
-                <h2 class="text-2xl sm:text-3xl font-bold">Sample Applications</h2>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <h2 class="text-2xl sm:text-3xl font-bold">Sample Applications</h2>
+                    <span id="sampleCountBadge" class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold">
+                        0 Samples
+                    </span>
+                </div>
                 <p class="text-slate-400 text-sm mt-1">Download a sample to try, or click "Customize This Sample" to tailor it to your needs.</p>
             </div>
-            <!-- Search Bar -->
-            <div class="relative w-full md:w-72">
-                <input type="text" id="searchInput" placeholder="Search sample apps..." 
-                    class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+
+            <!-- Search & Sort Controls -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                <div class="relative w-full sm:w-60">
+                    <input type="text" id="searchInput" placeholder="Search sample apps..." 
+                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+                <select id="sortSelect" aria-label="Sort sample apps"
+                    class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="newest">Newest Release</option>
+                    <option value="name-asc">Name (A–Z)</option>
+                    <option value="size-desc">Size (Largest First)</option>
+                    <option value="popular">Most Clicked</option>
+                </select>
+                <button type="button" id="clearFiltersBtn"
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition">
+                    Reset
+                </button>
             </div>
         </div>
 
         <!-- Category Filter Tabs -->
         <div id="categoryTabs" class="flex flex-wrap items-center gap-2 mb-8">
-            <button data-category="All" class="cat-btn active px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">All</button>
-            <button data-category="Windows Tools" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Windows Tools</button>
-            <button data-category="AI & Media" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">AI & Media</button>
-            <button data-category="Hardware & LED" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Hardware & LED</button>
+            <button type="button" data-category="All" class="cat-btn active px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">All</button>
+            <button type="button" data-category="Windows Tools" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Windows Tools</button>
+            <button type="button" data-category="AI & Media" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">AI & Media</button>
+            <button type="button" data-category="Hardware & LED" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Hardware & LED</button>
         </div>
 
         <!-- Dynamic Apps Grid -->
@@ -177,6 +197,22 @@
                 <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
                     Send Customization / App Request via Email
                 </button>
+
+                <!-- Quick Copy Email & WhatsApp Helper -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-400">
+                    <span id="formStatusMsg" class="text-cyan-400 font-medium"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="copyRequestBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                            Copy Request Text
+                        </button>
+                        <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                            Copy Developer Email
+                        </button>
+                        <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold transition">
+                            Send via WhatsApp
+                        </a>
+                    </div>
+                </div>
             </form>
         </div>
     </section>
@@ -189,8 +225,8 @@
                 Welcome to <strong class="text-white">aicodexa</strong>. We build practical sample desktop tools and customize them for growing businesses, shops, and creators who want reliable software without heavy overhead.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
-                <a href="https://github.com" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">GitHub</a>
-                <a href="https://youtube.com" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">YouTube</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">GitHub</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">YouTube</a>
                 <a href="#custom-app" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition">Go to Custom Development</a>
             </div>
         </div>
@@ -204,7 +240,7 @@
     <!-- App Details & Release Notes Modal -->
     <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
-            <button onclick="closeAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+            <button type="button" onclick="closeAppModal()" aria-label="Close modal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
             <div id="modalContent"></div>
         </div>
     </div>
