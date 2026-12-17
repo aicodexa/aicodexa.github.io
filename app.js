@@ -2,7 +2,7 @@
 // 1. ඔයාගේ Email & WhatsApp Number මෙතනට දාන්න
 // ==========================================
 const developerEmail = "dilan.96ghost@gmail.com";
-const developerWhatsApp = "+94772007740"; // e.g. "94771234567" (country code without +; leave empty to open WhatsApp share)
+const developerWhatsApp = "94772007740"; // e.g. "94771234567" (country code without +; leave empty to open WhatsApp share)
 
 // ==========================================
 // 2. ඔයාගේ Sample Apps මෙතනට එකතු කරන්න (FULL ACCESS)
