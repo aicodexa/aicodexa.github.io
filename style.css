@@ -24,3 +24,120 @@ html {
     border-color: rgba(34, 211, 238, 0.32);
     box-shadow: inset 0 1px 0 0 rgba(34, 211, 238, 0.16);
 }
+
+/* Animated Ambient Background */
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.9) 0%, #020617 70%);
+}
+
+.bg-grid {
+    position: absolute;
+    inset: -100%;
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridDrift 28s linear infinite;
+}
+
+.bg-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(95px);
+    opacity: 0.35;
+    will-change: transform;
+}
+
+.orb-1 {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    left: -100px;
+    background: rgba(6, 182, 212, 0.45);
+    animation: orbFloatOne 16s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 480px;
+    height: 480px;
+    top: 35%;
+    right: -140px;
+    background: rgba(37, 99, 235, 0.38);
+    animation: orbFloatTwo 20s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+    width: 360px;
+    height: 360px;
+    bottom: -120px;
+    left: 25%;
+    background: rgba(14, 165, 233, 0.32);
+    animation: orbFloatThree 18s ease-in-out infinite alternate;
+}
+
+/* Keep main sections & modal above animated background */
+body > nav,
+body > section,
+body > footer,
+body > #appModal {
+    position: relative;
+}
+
+body > nav,
+body > #appModal {
+    z-index: 50;
+}
+
+body > section,
+body > footer {
+    z-index: 1;
+}
+
+@keyframes gridDrift {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(48px, 48px, 0);
+    }
+}
+
+@keyframes orbFloatOne {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(90px, 70px, 0) scale(1.12);
+    }
+}
+
+@keyframes orbFloatTwo {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-100px, -60px, 0) scale(1.08);
+    }
+}
+
+@keyframes orbFloatThree {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(70px, -80px, 0) scale(1.15);
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .bg-grid,
+    .bg-orb {
+        animation: none;
+    }
+}
