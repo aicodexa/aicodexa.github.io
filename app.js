@@ -1,12 +1,15 @@
 // ==========================================
-// 1. ඔයාගේ Email & WhatsApp Number මෙතනට දාන්න
+// 1. ඔයාගේ Email, WhatsApp & Visitor Counter Key මෙතනට දාන්න
 // ==========================================
 const developerEmail = "dilan.96ghost@gmail.com";
 const developerWhatsApp = "94772007740"; // e.g. "94771234567" (country code without +; leave empty to open WhatsApp share)
+const visitorCounterNamespace = "aicodexa_isuru_rathnayake_site";
+const visitorCounterKey = "total_visits";
 
 // ==========================================
 // 2. ඔයාගේ Sample Apps මෙතනට එකතු කරන්න (FULL ACCESS)
 // ==========================================
+// screenshot: උදාහරණයක් ලෙස "apps/screens/ai_vidgrab.png" (file එකක් නැතිනම් fallback preview card එකක් පෙන්වයි)
 const myApps = [
     {
         id: 1,
@@ -18,6 +21,7 @@ const myApps = [
         platform: "Windows 10/11 (64-bit)",
         badge: "Sample",
         featured: true,
+        screenshot: "apps/screens/ai_vidgrab.png",
         description: "Sample multi-quality video downloader UI & workflow. Can be customized with your brand, presets, or extra features.",
         downloadLink: "apps/ai_vidgrab.zip",
         mirrorLink: "",
@@ -38,6 +42,7 @@ const myApps = [
         platform: "Windows (64-bit)",
         badge: "Sample",
         featured: false,
+        screenshot: "apps/screens/smart_pos.png",
         description: "Starter retail shop POS & stock sample. We can tailor fields, receipts, discounts, and reports for your shop.",
         downloadLink: "apps/smart_pos.zip",
         mirrorLink: "",
@@ -58,6 +63,7 @@ const myApps = [
         platform: "Windows / Arduino",
         badge: "Sample",
         featured: false,
+        screenshot: "apps/screens/led_controller.png",
         description: "Sample desktop controller for addressable LED strips & hardware cues. Customizable for your exact pin/strip setup.",
         downloadLink: "apps/led_controller.zip",
         mirrorLink: "",
@@ -74,6 +80,7 @@ const myApps = [
 // පහත කෝඩ් වෙනස් කිරීමට අවශ්‍ය නැත
 // ==========================================
 const STATS_STORAGE_KEY = "aicodexa_sample_stats_v1";
+const LOCAL_VISITOR_KEY = "aicodexa_local_visitor_count_v1";
 
 const appsContainer = document.getElementById('appsContainer');
 const searchInput = document.getElementById('searchInput');
@@ -87,14 +94,27 @@ const formStatusMsg = document.getElementById('formStatusMsg');
 const copyRequestBtn = document.getElementById('copyRequestBtn');
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+const particleCanvas = document.getElementById('particleCanvas');
+const sampleInfoContainer = document.getElementById('sampleInfoContainer');
 
 let currentCategory = 'All';
 let currentSort = 'featured';
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+}
 
 function escapeJsString(str) {
     return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
 function parseSizeToMb(sizeStr) {
@@ -105,6 +125,73 @@ function parseSizeToMb(sizeStr) {
     if (unit === "GB") return val * 1024;
     if (unit === "KB") return val / 1024;
     return val;
+}
+
+// Auto-Detect Date, Time & Time Zone
+function updateDateTimeAndTimezone() {
+    const dateEl = document.getElementById('liveDateDisplay');
+    const timeEl = document.getElementById('liveTimeDisplay');
+    const tzEl = document.getElementById('liveTzDisplay');
+    if (!dateEl && !timeEl && !tzEl) return;
+
+    const now = new Date();
+    const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time";
+
+    if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString(undefined, {
+            weekday: "short",
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+        });
+    }
+    if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+    }
+    if (tzEl) {
+        tzEl.textContent = detectedTz;
+    }
+}
+
+function initLiveClock() {
+    updateDateTimeAndTimezone();
+    setInterval(updateDateTimeAndTimezone, 1000);
+}
+
+// Auto Visitor Counter (Global API with Local Fallback)
+function incrementLocalVisitorCount() {
+    try {
+        const current = parseInt(localStorage.getItem(LOCAL_VISITOR_KEY) || "0", 10) || 0;
+        const next = current + 1;
+        localStorage.setItem(LOCAL_VISITOR_KEY, String(next));
+        return next;
+    } catch {
+        return 1;
+    }
+}
+
+async function initVisitorCounter() {
+    const visitorEl = document.getElementById('visitorCountDisplay');
+    if (!visitorEl) return;
+
+    const fallbackCount = incrementLocalVisitorCount();
+    visitorEl.textContent = fallbackCount.toLocaleString();
+
+    const endpoint = `https://api.counterapi.dev/v1/${encodeURIComponent(visitorCounterNamespace)}/${encodeURIComponent(visitorCounterKey)}/up`;
+    try {
+        const res = await fetch(endpoint, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.count === "number") {
+            visitorEl.textContent = data.count.toLocaleString();
+        }
+    } catch {
+        // Keep local fallback count when offline or blocked
+    }
 }
 
 function loadStats() {
@@ -144,6 +231,10 @@ function getDownloadUrl(app) {
     return "#";
 }
 
+function getSampleInfoUrl(appId) {
+    return `sample-info.html?id=${encodeURIComponent(appId)}`;
+}
+
 function handleSampleDownload(event, appId) {
     const app = myApps.find(a => a.id === appId);
     if (!app) return;
@@ -154,7 +245,8 @@ function handleSampleDownload(event, appId) {
         return;
     }
     recordAppAction(appId, "download");
-    renderApps();
+    if (appsContainer) renderApps();
+    if (sampleInfoContainer) renderSampleInfoPage();
 }
 
 // Populate Sample Dropdown in Custom Development Form
@@ -168,19 +260,47 @@ function populateSampleDropdown() {
     });
 }
 
-// Select a Sample & Scroll Smoothly to Custom Development Section
-function selectSampleForCustomization(appName, appVersion, appId = null) {
+// Apply URL query prefill when arriving from sample-info.html
+function applyQueryPrefill() {
+    const params = new URLSearchParams(window.location.search);
+    const sampleParam = params.get("sample");
+    const typeParam = params.get("type");
+
+    if (sampleParam && reqSampleSelect) {
+        const matchingOption = Array.from(reqSampleSelect.options).find(opt => opt.value === sampleParam);
+        if (matchingOption) {
+            reqSampleSelect.value = sampleParam;
+        }
+    }
+    if (typeParam && reqTypeSelect) {
+        const matchingType = Array.from(reqTypeSelect.options).find(opt => opt.value === typeParam);
+        if (matchingType) {
+            reqTypeSelect.value = typeParam;
+        }
+    }
+}
+
+// Select a Sample & Navigate/Scroll to Custom Development Section
+function selectSampleForCustomization(appName, appVersion, appId = null, redirectIfNeeded = false) {
     if (appId !== null) {
         recordAppAction(appId, "customize");
     }
     const label = `${appName} (${appVersion})`;
+
+    if (redirectIfNeeded || !document.getElementById('custom-app')) {
+        const target = `index.html?sample=${encodeURIComponent(label)}&type=${encodeURIComponent("Modify Selected Sample App")}#custom-app`;
+        window.location.href = target;
+        return;
+    }
+
     if (reqSampleSelect) {
         reqSampleSelect.value = label;
     }
     if (reqTypeSelect) {
         reqTypeSelect.value = "Modify Selected Sample App";
     }
-    renderApps();
+    if (appsContainer) renderApps();
+
     const customSection = document.getElementById('custom-app');
     if (customSection) {
         customSection.scrollIntoView({ behavior: 'smooth' });
@@ -195,8 +315,8 @@ function renderLatestBanner() {
         <div class="flex items-center gap-3">
             <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 text-xs font-bold">SAMPLE</span>
             <div>
-                <p class="text-sm font-bold text-white">${featuredApp.name} <span class="text-xs text-slate-400 font-mono">(${featuredApp.version})</span></p>
-                <p class="text-xs text-slate-400">Try sample or customize for your business • ${featuredApp.size}</p>
+                <p class="text-sm font-bold text-white">${escapeHtml(featuredApp.name)} <span class="text-xs text-slate-400 font-mono">(${escapeHtml(featuredApp.version)})</span></p>
+                <p class="text-xs text-slate-400">Try sample or customize for your business • ${escapeHtml(featuredApp.size)}</p>
             </div>
         </div>
         <button type="button" onclick="selectSampleForCustomization('${escapeJsString(featuredApp.name)}', '${escapeJsString(featuredApp.version)}', ${featuredApp.id})" class="w-full sm:w-auto text-center px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
@@ -234,8 +354,9 @@ function getFilteredAndSortedApps() {
     return sorted;
 }
 
-// Render Sample Apps Grid
+// Render Sample Apps Grid on index.html
 function renderApps() {
+    if (!appsContainer) return;
     const list = getFilteredAndSortedApps();
 
     if (sampleCountBadge) {
@@ -252,6 +373,7 @@ function renderApps() {
     list.forEach(app => {
         const stats = getAppStats(app.id);
         const dlUrl = getDownloadUrl(app);
+        const infoUrl = getSampleInfoUrl(app.id);
         const card = document.createElement('div');
         card.className = `app-card ${app.featured ? 'featured-card' : ''} border border-slate-800 rounded-2xl p-6 flex flex-col justify-between`;
 
@@ -259,19 +381,19 @@ function renderApps() {
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                        ${app.badge}${app.featured ? ' • Featured' : ''}
+                        ${escapeHtml(app.badge)}${app.featured ? ' • Featured' : ''}
                     </span>
-                    <span class="text-xs text-slate-400 font-mono">${app.version} • ${app.size}</span>
+                    <span class="text-xs text-slate-400 font-mono">${escapeHtml(app.version)} • ${escapeHtml(app.size)}</span>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-1">${app.name}</h3>
-                <p class="text-xs text-slate-500 mb-3">${app.category} • Updated ${app.releaseDate}</p>
-                <p class="text-slate-400 text-sm leading-relaxed mb-5">${app.description}</p>
+                <h3 class="text-xl font-bold text-white mb-1">${escapeHtml(app.name)}</h3>
+                <p class="text-xs text-slate-500 mb-3">${escapeHtml(app.category)} • Updated ${escapeHtml(app.releaseDate)}</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-5">${escapeHtml(app.description)}</p>
             </div>
             
             <div>
                 <div class="text-xs text-slate-500 mb-2 flex items-center justify-between">
-                    <span>💻 ${app.platform}</span>
-                    <button type="button" onclick="openAppModal(${app.id})" class="text-cyan-400 hover:underline font-medium">Sample Info →</button>
+                    <span>💻 ${escapeHtml(app.platform)}</span>
+                    <a href="${infoUrl}" class="text-cyan-400 hover:underline font-medium">Sample Info →</a>
                 </div>
                 <div class="text-[11px] text-slate-500 mb-3 flex items-center justify-between">
                     <span>⬇ ${stats.downloads} local downloads</span>
@@ -292,6 +414,112 @@ function renderApps() {
         `;
         appsContainer.appendChild(card);
     });
+}
+
+// Render Dedicated Sample Info Page (sample-info.html)
+function renderSampleInfoPage() {
+    if (!sampleInfoContainer) return;
+    const params = new URLSearchParams(window.location.search);
+    const idParam = parseInt(params.get("id") || "", 10);
+    const app = myApps.find(a => a.id === idParam) || myApps[0];
+
+    if (!app) {
+        sampleInfoContainer.innerHTML = `<p class="text-slate-400 text-center py-10">Sample not found.</p>`;
+        return;
+    }
+
+    document.title = `${app.name} | Sample Info & Screenshot • aicodexa`;
+
+    const stats = getAppStats(app.id);
+    const dlUrl = getDownloadUrl(app);
+    const changesHtml = (app.changelog || [])
+        .map(item => `<li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">•</span><span>${escapeHtml(item)}</span></li>`)
+        .join('');
+
+    const screenshotSrc = app.screenshot ? escapeHtml(app.screenshot) : "";
+    const otherSamplesHtml = myApps
+        .filter(item => item.id !== app.id)
+        .map(item => `
+            <a href="${getSampleInfoUrl(item.id)}" class="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 transition">
+                ${escapeHtml(item.name)} (${escapeHtml(item.version)}) →
+            </a>
+        `)
+        .join('');
+
+    sampleInfoContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold">
+                ${escapeHtml(app.category)} • ${escapeHtml(app.badge)}
+            </span>
+            <span class="text-xs text-slate-400 font-mono">
+                Version ${escapeHtml(app.version)} • ${escapeHtml(app.size)} • Updated ${escapeHtml(app.releaseDate)}
+            </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">${escapeHtml(app.name)}</h1>
+        <p class="text-slate-300 text-base leading-relaxed mb-8">${escapeHtml(app.description)}</p>
+
+        <!-- Dedicated App Screenshot Section -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-400">App Screenshot / Preview</h2>
+                <span class="text-xs text-slate-500 font-mono">${escapeHtml(app.platform)}</span>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 p-3">
+                <img id="sampleScreenshotImg" src="${screenshotSrc}" alt="${escapeHtml(app.name)} Screenshot"
+                    class="w-full max-h-[460px] object-contain rounded-xl bg-slate-900/60 mx-auto"
+                    onerror="this.classList.add('hidden'); document.getElementById('screenshotFallback').classList.remove('hidden');">
+
+                <div id="screenshotFallback" class="${screenshotSrc ? 'hidden' : ''} py-14 px-6 text-center rounded-xl bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/30 border border-dashed border-slate-800">
+                    <p class="text-cyan-400 font-mono text-xs uppercase tracking-wider mb-2">Screenshot Preview Placeholder</p>
+                    <h3 class="text-xl font-bold text-white mb-2">${escapeHtml(app.name)}</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto">
+                        Add an image at <code class="text-cyan-300">${screenshotSrc || "apps/screens/sample.png"}</code> to display the live app screenshot here automatically.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Highlights & Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Sample Highlights</h2>
+                <ul class="text-sm text-slate-300 space-y-2">${changesHtml}</ul>
+            </div>
+
+            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Build & Local Activity</h2>
+                    <div class="space-y-2 text-sm text-slate-300">
+                        <p><span class="text-slate-500">Platform:</span> ${escapeHtml(app.platform)}</p>
+                        <p><span class="text-slate-500">Build Note:</span> ${escapeHtml(app.sha256)}</p>
+                        <p><span class="text-slate-500">Local Downloads:</span> <strong class="font-mono text-cyan-400">${stats.downloads}</strong></p>
+                        <p><span class="text-slate-500">Customize Clicks:</span> <strong class="font-mono text-cyan-400">${stats.customizes}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+            <a href="${dlUrl}" download onclick="handleSampleDownload(event, ${app.id})"
+                class="flex-1 py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                Download Sample (${escapeHtml(app.size)})
+            </a>
+            <button type="button"
+                onclick="selectSampleForCustomization('${escapeJsString(app.name)}', '${escapeJsString(app.version)}', ${app.id}, true)"
+                class="flex-1 py-3.5 px-5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition">
+                Customize This Sample
+            </button>
+        </div>
+
+        <!-- Other Samples Quick Switch -->
+        <div class="pt-6 border-t border-slate-800/80">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Other Sample Apps</p>
+            <div class="flex flex-wrap gap-2">${otherSamplesHtml}</div>
+        </div>
+    `;
 }
 
 // Category Tabs Click
@@ -337,64 +565,6 @@ if (clearFiltersBtn) {
             b.classList.toggle('border-slate-800', !isAll);
         });
         renderApps();
-    });
-}
-
-// App Details / Sample Info Modal
-function openAppModal(appId) {
-    const app = myApps.find(a => a.id === appId);
-    if (!app) return;
-    const modal = document.getElementById('appModal');
-    const content = document.getElementById('modalContent');
-    const stats = getAppStats(app.id);
-    const dlUrl = getDownloadUrl(app);
-
-    const changesHtml = app.changelog.map(item => `<li class="flex items-start gap-2"><span class="text-cyan-400">•</span><span>${item}</span></li>`).join('');
-
-    content.innerHTML = `
-        <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-cyan-500/10 text-cyan-400">${app.category}</span>
-        <h3 class="text-2xl font-bold text-white mt-2">${app.name} <span class="text-sm font-mono text-slate-400">${app.version}</span></h3>
-        <p class="text-xs text-slate-400 mt-1 mb-4">Updated: ${app.releaseDate} • Size: ${app.size} • ${app.sha256}</p>
-        <p class="text-slate-300 text-sm mb-4">${app.description}</p>
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 mb-5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Sample Highlights</h4>
-            <ul class="text-sm text-slate-300 space-y-1.5">${changesHtml}</ul>
-            <p class="text-xs text-slate-500 mt-3 pt-2 border-t border-slate-900">
-                Local clicks: ${stats.downloads} downloads • ${stats.customizes} customize actions
-            </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-            <a href="${dlUrl}" download onclick="handleSampleDownload(event, ${app.id})" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
-                Download Sample
-            </a>
-            <button type="button" onclick="closeAppModal(); selectSampleForCustomization('${escapeJsString(app.name)}', '${escapeJsString(app.version)}', ${app.id})" class="flex-1 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition">
-                Customize This Sample
-            </button>
-        </div>
-    `;
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-}
-
-function closeAppModal() {
-    const modal = document.getElementById('appModal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-}
-
-// Close modal with Escape key or backdrop click
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeAppModal();
-    }
-});
-
-const appModalEl = document.getElementById('appModal');
-if (appModalEl) {
-    appModalEl.addEventListener('click', (e) => {
-        if (e.target === appModalEl) {
-            closeAppModal();
-        }
     });
 }
 
@@ -475,18 +645,102 @@ if (whatsappShareBtn) {
 }
 
 // Custom App & Sample Modification Form Submit
-document.getElementById('customAppForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('reqName').value.trim();
-    const appType = document.getElementById('reqType').value;
+const customAppForm = document.getElementById('customAppForm');
+if (customAppForm) {
+    customAppForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reqName').value.trim();
+        const appType = document.getElementById('reqType').value;
 
-    const subject = encodeURIComponent(`[aicodexa Request] ${appType} - ${name}`);
-    const body = encodeURIComponent(buildRequestMessage());
-    setFormStatus("Opening your email app...");
-    window.location.href = `mailto:${developerEmail}?subject=${subject}&body=${body}`;
-});
+        const subject = encodeURIComponent(`[aicodexa Request] ${appType} - ${name}`);
+        const body = encodeURIComponent(buildRequestMessage());
+        setFormStatus("Opening your email app...");
+        window.location.href = `mailto:${developerEmail}?subject=${subject}&body=${body}`;
+    });
+}
+
+// Subtle Background Particles Animation
+function initBackgroundParticles() {
+    if (!particleCanvas) return;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = particleCanvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    const particleCount = 42;
+
+    function resizeCanvas() {
+        width = particleCanvas.width = window.innerWidth;
+        height = particleCanvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+        particles = Array.from({ length: particleCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.8 + 0.7,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            alpha: Math.random() * 0.45 + 0.15
+        }));
+    }
+
+    function step() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(34, 211, 238, ${p.alpha})`;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 115) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.09})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    resizeCanvas();
+    createParticles();
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        createParticles();
+    });
+    requestAnimationFrame(step);
+}
 
 // Initial Render
+initLiveClock();
+initVisitorCounter();
 populateSampleDropdown();
+applyQueryPrefill();
 renderLatestBanner();
 renderApps();
+renderSampleInfoPage();
+initBackgroundParticles();
