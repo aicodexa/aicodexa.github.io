@@ -105,6 +105,10 @@ const copyEmailBtn = document.getElementById('copyEmailBtn');
 const whatsappShareBtn = document.getElementById('whatsappShareBtn');
 const networkCanvas = document.getElementById('networkCanvas');
 const sampleInfoContainer = document.getElementById('sampleInfoContainer');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
+const menuIconOpen = document.getElementById('menuIconOpen');
+const menuIconClose = document.getElementById('menuIconClose');
 
 let currentCategory = 'All';
 let currentSort = 'featured';
@@ -112,6 +116,53 @@ let currentSort = 'featured';
 const yearEl = document.getElementById('year');
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
+}
+
+// Mobile Menu Dropdown Toggle
+function setMobileMenuState(isOpen) {
+    if (!mobileMenuDropdown || !mobileMenuBtn) return;
+    mobileMenuDropdown.classList.toggle('hidden', !isOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    if (menuIconOpen) menuIconOpen.classList.toggle('hidden', isOpen);
+    if (menuIconClose) menuIconClose.classList.toggle('hidden', !isOpen);
+}
+
+function initMobileMenu() {
+    if (!mobileMenuBtn || !mobileMenuDropdown) return;
+
+    mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isCurrentlyOpen = !mobileMenuDropdown.classList.contains('hidden');
+        setMobileMenuState(!isCurrentlyOpen);
+    });
+
+    mobileMenuDropdown.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            setMobileMenuState(false);
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!mobileMenuDropdown.classList.contains('hidden')) {
+            const clickedInsideMenu = mobileMenuDropdown.contains(e.target);
+            const clickedToggle = mobileMenuBtn.contains(e.target);
+            if (!clickedInsideMenu && !clickedToggle) {
+                setMobileMenuState(false);
+            }
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileMenuDropdown.classList.contains('hidden')) {
+            setMobileMenuState(false);
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+            setMobileMenuState(false);
+        }
+    });
 }
 
 function escapeJsString(str) {
@@ -158,7 +209,6 @@ function notifyShareStatus(msg) {
 async function shareHomeLink() {
     const homeUrl = getHomeUrl();
     const shareTitle = "aicodexa | Custom Software & Downloads by Isuru Rathnayake";
-    const shareText = `Check out aicodexa: ${homeUrl}`;
 
     if (navigator.share) {
         try {
@@ -179,37 +229,32 @@ async function shareHomeLink() {
 
     copyToClipboard(homeUrl, `Home link copied: ${homeUrl}`);
     notifyShareStatus(`Home link copied: ${homeUrl}`);
-    void shareText;
 }
 
 // Auto-Detect Date, Time & Time Zone
 function updateDateTimeAndTimezone() {
-    const dateEl = document.getElementById('liveDateDisplay');
-    const timeEl = document.getElementById('liveTimeDisplay');
-    const tzEl = document.getElementById('liveTzDisplay');
-    if (!dateEl && !timeEl && !tzEl) return;
+    const dateEls = document.querySelectorAll('#liveDateDisplay');
+    const timeEls = document.querySelectorAll('#liveTimeDisplay');
+    const tzEls = document.querySelectorAll('#liveTzDisplay');
+    if (!dateEls.length && !timeEls.length && !tzEls.length) return;
 
     const now = new Date();
     const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time";
+    const formattedDate = now.toLocaleDateString(undefined, {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+    const formattedTime = now.toLocaleTimeString(undefined, {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
 
-    if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString(undefined, {
-            weekday: "short",
-            year: "numeric",
-            month: "short",
-            day: "numeric"
-        });
-    }
-    if (timeEl) {
-        timeEl.textContent = now.toLocaleTimeString(undefined, {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-        });
-    }
-    if (tzEl) {
-        tzEl.textContent = detectedTz;
-    }
+    dateEls.forEach(el => { el.textContent = formattedDate; });
+    timeEls.forEach(el => { el.textContent = formattedTime; });
+    tzEls.forEach(el => { el.textContent = detectedTz; });
 }
 
 function initLiveClock() {
@@ -230,11 +275,11 @@ function incrementLocalVisitorCount() {
 }
 
 async function initVisitorCounter() {
-    const visitorEl = document.getElementById('visitorCountDisplay');
-    if (!visitorEl) return;
+    const visitorEls = document.querySelectorAll('#visitorCountDisplay');
+    if (!visitorEls.length) return;
 
     const fallbackCount = incrementLocalVisitorCount();
-    visitorEl.textContent = fallbackCount.toLocaleString();
+    visitorEls.forEach(el => { el.textContent = fallbackCount.toLocaleString(); });
 
     const endpoint = `https://api.counterapi.dev/v1/${encodeURIComponent(visitorCounterNamespace)}/${encodeURIComponent(visitorCounterKey)}/up`;
     try {
@@ -242,7 +287,7 @@ async function initVisitorCounter() {
         if (!res.ok) return;
         const data = await res.json();
         if (typeof data.count === "number") {
-            visitorEl.textContent = data.count.toLocaleString();
+            visitorEls.forEach(el => { el.textContent = data.count.toLocaleString(); });
         }
     } catch {
         // Keep local fallback count when offline or blocked
@@ -652,12 +697,19 @@ if (clearFiltersBtn) {
 
 // Build Request Message Text
 function buildRequestMessage() {
-    const name = document.getElementById('reqName').value.trim() || "(Not entered)";
-    const contact = document.getElementById('reqContact').value.trim() || "(Not entered)";
-    const selectedApp = document.getElementById('reqSample').value;
-    const appType = document.getElementById('reqType').value;
-    const timeline = document.getElementById('reqTimeline').value.trim() || "Not specified";
-    const details = document.getElementById('reqDetails').value.trim() || "(No details entered)";
+    const nameEl = document.getElementById('reqName');
+    const contactEl = document.getElementById('reqContact');
+    const sampleEl = document.getElementById('reqSample');
+    const typeEl = document.getElementById('reqType');
+    const timelineEl = document.getElementById('reqTimeline');
+    const detailsEl = document.getElementById('reqDetails');
+
+    const name = nameEl ? nameEl.value.trim() || "(Not entered)" : "(Not entered)";
+    const contact = contactEl ? contactEl.value.trim() || "(Not entered)" : "(Not entered)";
+    const selectedApp = sampleEl ? sampleEl.value : "None";
+    const appType = typeEl ? typeEl.value : "Custom Request";
+    const timeline = timelineEl ? timelineEl.value.trim() || "Not specified" : "Not specified";
+    const details = detailsEl ? detailsEl.value.trim() || "(No details entered)" : "(No details entered)";
 
     return (
         `Hello Isuru Rathnayake (aicodexa),\n\n` +
@@ -743,8 +795,10 @@ const customAppForm = document.getElementById('customAppForm');
 if (customAppForm) {
     customAppForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('reqName').value.trim();
-        const appType = document.getElementById('reqType').value;
+        const nameInput = document.getElementById('reqName');
+        const typeInput = document.getElementById('reqType');
+        const name = nameInput ? nameInput.value.trim() : "Customer";
+        const appType = typeInput ? typeInput.value : "Request";
 
         const subject = encodeURIComponent(`[aicodexa Request] ${appType} - ${name}`);
         const body = encodeURIComponent(buildRequestMessage());
@@ -753,7 +807,7 @@ if (customAppForm) {
     });
 }
 
-// Simple and Slow Abstract Network Animation Background
+// Slow Abstract Network Animation Background
 function initAbstractNetworkBackground() {
     if (!networkCanvas) return;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -772,20 +826,20 @@ function initAbstractNetworkBackground() {
     }
 
     function createNodes() {
-        const count = Math.max(18, Math.min(36, Math.floor((width * height) / 48000)));
+        const count = Math.max(24, Math.min(44, Math.floor((width * height) / 38000)));
         nodes = Array.from({ length: count }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.14,
-            vy: (Math.random() - 0.5) * 0.14,
-            radius: Math.random() * 1.4 + 1.1,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            radius: Math.random() * 1.6 + 1.2,
             phase: Math.random() * Math.PI * 2
         }));
     }
 
     function step(time) {
         ctx.clearRect(0, 0, width, height);
-        const maxLinkDist = Math.min(185, Math.max(120, width * 0.14));
+        const maxLinkDist = Math.min(200, Math.max(130, width * 0.15));
 
         for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
@@ -801,20 +855,20 @@ function initAbstractNetworkBackground() {
                 const dy = a.y - b.y;
                 const dist = Math.hypot(dx, dy);
                 if (dist < maxLinkDist) {
-                    const strength = (1 - dist / maxLinkDist) * 0.12;
+                    const strength = (1 - dist / maxLinkDist) * 0.24;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
-                    ctx.strokeStyle = `rgba(56, 189, 248, ${strength.toFixed(3)})`;
-                    ctx.lineWidth = 0.8;
+                    ctx.strokeStyle = `rgba(34, 211, 238, ${strength.toFixed(3)})`;
+                    ctx.lineWidth = 0.9;
                     ctx.stroke();
                 }
             }
 
-            const pulse = 0.25 + 0.12 * Math.sin(time * 0.001 + a.phase);
+            const pulse = 0.45 + 0.2 * Math.sin(time * 0.0015 + a.phase);
             ctx.beginPath();
             ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(34, 211, 238, ${pulse.toFixed(3)})`;
+            ctx.fillStyle = `rgba(56, 189, 248, ${pulse.toFixed(3)})`;
             ctx.fill();
         }
 
@@ -831,6 +885,7 @@ function initAbstractNetworkBackground() {
 }
 
 // Initial Render
+initMobileMenu();
 initLiveClock();
 initVisitorCounter();
 populateAppDropdown();
