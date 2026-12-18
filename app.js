@@ -830,6 +830,63 @@ function initAbstractNetworkBackground() {
     requestAnimationFrame(step);
 }
 
+// ==========================================
+// Mobile Hamburger Menu & Dropdown Toggle
+// ==========================================
+function closeMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    if (mobileMenu) {
+        mobileMenu.classList.add('hidden');
+    }
+    if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+}
+
+function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    if (!mobileMenu) return;
+
+    const isHidden = mobileMenu.classList.contains('hidden');
+    if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    } else {
+        closeMobileMenu();
+    }
+}
+
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (!menuBtn || !mobileMenu) return;
+
+    menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            closeMobileMenu();
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+            closeMobileMenu();
+        }
+    });
+}
+
 // Initial Render
 initLiveClock();
 initVisitorCounter();
@@ -840,3 +897,961 @@ renderHomeRecentApps();
 renderDownloadsPage();
 renderSampleInfoPage();
 initAbstractNetworkBackground();
+initMobileMenu();
+```[span_0](start_span)[span_0](end_span)
+
+---
+
+### 2. `index.html` (සම්පූර්ණ කෝඩ් එක)
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aicodexa | Home & Custom Software by Isuru Rathnayake</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Slow Abstract Network Background Layer -->
+    <div class="animated-bg" aria-hidden="true">
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        aicodexa
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" class="text-cyan-400 font-semibold transition">Home</a>
+                    <a href="downloads.html" class="hover:text-cyan-400 transition">Downloads</a>
+                    <a href="custom-development.html" class="hover:text-cyan-400 transition">Custom Development</a>
+                    <a href="connect-us.html" class="hover:text-cyan-400 transition">Connect Us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="shareHomeLink()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        Share
+                    </button>
+                    <a href="custom-development.html" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                        Order App
+                    </a>
+                    <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"
+                        class="md:hidden p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-3 border-t border-slate-800/80 space-y-1 text-sm font-medium text-slate-300">
+                <a href="index.html" class="block px-3 py-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 font-semibold transition">Home</a>
+                <a href="downloads.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Downloads</a>
+                <a href="custom-development.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Custom Development</a>
+                <a href="connect-us.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Connect Us</a>
+                <div class="pt-2">
+                    <a href="custom-development.html" class="block w-full text-center px-3.5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                        Order App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Live Date, Time, Timezone & Visitor Count Bar -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-2 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 mb-6">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="liveDateDisplay" class="font-medium text-white">--</span>
+                    <span id="liveTimeDisplay" class="font-mono text-cyan-400">--:--:--</span>
+                    <span id="liveTzDisplay" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">TZ</span>
+                </span>
+                <span class="hidden sm:inline text-slate-700">|</span>
+                <span class="flex items-center gap-1.5">
+                    <span class="text-slate-400">Visitors:</span>
+                    <strong id="visitorCountDisplay" class="font-mono text-cyan-300">...</strong>
+                </span>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Independent Software Studio by Isuru Rathnayake
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Latest Releases & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Custom Desktop Apps</span>
+            </h1>
+            <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
+                Check out recently added software builds on the home page, open Downloads for everything available, or submit a custom development request.
+            </p>
+
+            <!-- Featured / Latest Release Banner -->
+            <div id="latestBanner" class="max-w-xl mx-auto mb-8 p-3.5 rounded-2xl bg-slate-900/85 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                <!-- Populated dynamically via app.js -->
+            </div>
+
+            <p id="shareStatusMsg" class="text-xs text-cyan-400 mb-4 min-h-[1rem]"></p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <a href="downloads.html" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition">
+                    Downloads
+                </a>
+                <a href="custom-development.html" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-semibold transition">
+                    Custom Development
+                </a>
+                <button type="button" onclick="shareHomeLink()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">
+                    Share Site Link
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Added Apps Section (Limited on Home Page) -->
+    <section id="latest-apps" class="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <h2 class="text-2xl sm:text-3xl font-bold">Recently Added</h2>
+                    <span id="homeCountBadge" class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold">
+                        Latest
+                    </span>
+                </div>
+                <p class="text-slate-400 text-sm mt-1">Showing recently added builds here. Open Downloads to view and download all available items.</p>
+            </div>
+            <a href="downloads.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
+                View All Downloads →
+            </a>
+        </div>
+
+        <!-- Dynamic Recent Apps Grid -->
+        <div id="homeAppsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated automatically from app.js -->
+        </div>
+    </section>
+
+    <!-- Custom Development Form Section (Kept on Home Page as well) -->
+    <section id="custom-app" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
+                    Custom Development
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Customer Development Application</h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+                    Pick an existing app as a base to customize, or start a fresh app from scratch. Your request goes straight to <strong class="text-white">Isuru Rathnayake</strong> via email.
+                </p>
+            </div>
+
+            <form id="customAppForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+                        <input type="text" id="reqName" required placeholder="e.g. Kasun Perera" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email / Phone *</label>
+                        <input type="text" id="reqContact" required placeholder="e.g. kasun@mail.com or 07X XXX XXXX" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Base App to Modify (Optional)</label>
+                        <select id="reqSample" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+                            <option value="None (Build a Brand New App)">None (Build a Brand New App)</option>
+                            <!-- App options populated automatically from app.js -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Project Type</label>
+                        <select id="reqType" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+                            <option value="Modify Selected App">Modify Selected App</option>
+                            <option value="Custom Windows Desktop App">Custom Windows Desktop App</option>
+                            <option value="Shop POS & Inventory System">Shop POS & Inventory System</option>
+                            <option value="Automation / Utility Tool">Automation / Utility Tool</option>
+                            <option value="Hardware / LED Controller">Hardware / LED Controller</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Expected Timeline / Budget (Optional)</label>
+                    <input type="text" id="reqTimeline" placeholder="e.g. Within 1–2 weeks / Startup budget" 
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Changes Needed / App Requirements *</label>
+                    <textarea id="reqDetails" rows="4" required placeholder="Tell us what changes you want on the chosen app (branding, features, fields, reports) or describe your new app idea..." 
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
+                    Send Customization / App Request via Email
+                </button>
+
+                <!-- Quick Copy Email & WhatsApp Helper -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-400">
+                    <span id="formStatusMsg" class="text-cyan-400 font-medium"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="copyRequestBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                            Copy Request Text
+                        </button>
+                        <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                            Copy Developer Email
+                        </button>
+                        <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold transition">
+                            Send via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```[span_1](start_span)[span_1](end_span)
+
+---
+
+### 3. `downloads.html` (සම්පූර්ණ කෝඩ් එක)
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloads | aicodexa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Slow Abstract Network Background Layer -->
+    <div class="animated-bg" aria-hidden="true">
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        aicodexa
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" class="hover:text-cyan-400 transition">Home</a>
+                    <a href="downloads.html" class="text-cyan-400 font-semibold transition">Downloads</a>
+                    <a href="custom-development.html" class="hover:text-cyan-400 transition">Custom Development</a>
+                    <a href="connect-us.html" class="hover:text-cyan-400 transition">Connect Us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="shareHomeLink()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        Share
+                    </button>
+                    <a href="custom-development.html" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                        Order App
+                    </a>
+                    <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"
+                        class="md:hidden p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-3 border-t border-slate-800/80 space-y-1 text-sm font-medium text-slate-300">
+                <a href="index.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Home</a>
+                <a href="downloads.html" class="block px-3 py-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 font-semibold transition">Downloads</a>
+                <a href="custom-development.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Custom Development</a>
+                <a href="connect-us.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Connect Us</a>
+                <div class="pt-2">
+                    <a href="custom-development.html" class="block w-full text-center px-3.5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                        Order App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Downloads Directory Section -->
+    <main id="downloads" class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10">
+        <!-- Live Date, Time, Timezone & Visitor Count Bar -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="liveDateDisplay" class="font-medium text-white">--</span>
+                <span id="liveTimeDisplay" class="font-mono text-cyan-400">--:--:--</span>
+                <span id="liveTzDisplay" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">TZ</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-slate-400">Visitors:</span>
+                <strong id="visitorCountDisplay" class="font-mono text-cyan-300">...</strong>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+            <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold">Downloads</h1>
+                    <span id="downloadCountBadge" class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold">
+                        0 Available
+                    </span>
+                </div>
+                <p class="text-slate-400 text-sm mt-1">All available files and builds ready to download, inspect details, or request customization.</p>
+            </div>
+
+            <!-- Search, Sort & Reset Controls -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                <div class="relative w-full sm:w-60">
+                    <input type="text" id="searchInput" placeholder="Search downloads..." 
+                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+                <select id="sortSelect" aria-label="Sort downloads"
+                    class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="newest">Newest Release</option>
+                    <option value="name-asc">Name (A–Z)</option>
+                    <option value="size-desc">Size (Largest First)</option>
+                    <option value="popular">Most Downloaded</option>
+                </select>
+                <button type="button" id="clearFiltersBtn"
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition">
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="categoryTabs" class="flex flex-wrap items-center gap-2 mb-8">
+            <button type="button" data-category="All" class="cat-btn active px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">All</button>
+            <button type="button" data-category="Windows Tools" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Windows Tools</button>
+            <button type="button" data-category="AI & Media" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">AI & Media</button>
+            <button type="button" data-category="Hardware & LED" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition">Hardware & LED</button>
+        </div>
+
+        <p id="downloadStatusMsg" class="text-xs text-cyan-400 mb-4 min-h-[1rem]"></p>
+
+        <!-- All Downloads Grid -->
+        <div id="downloadsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated automatically from app.js -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```[span_2](start_span)[span_2](end_span)
+
+---
+
+### 4. `custom-development.html` (සම්පූර්ණ කෝඩ් එක)
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Development | aicodexa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Slow Abstract Network Background Layer -->
+    <div class="animated-bg" aria-hidden="true">
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        aicodexa
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" class="hover:text-cyan-400 transition">Home</a>
+                    <a href="downloads.html" class="hover:text-cyan-400 transition">Downloads</a>
+                    <a href="custom-development.html" class="text-cyan-400 font-semibold transition">Custom Development</a>
+                    <a href="connect-us.html" class="hover:text-cyan-400 transition">Connect Us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="shareHomeLink()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        Share
+                    </button>
+                    <a href="downloads.html" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
+                        Downloads
+                    </a>
+                    <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"
+                        class="md:hidden p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-3 border-t border-slate-800/80 space-y-1 text-sm font-medium text-slate-300">
+                <a href="index.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Home</a>
+                <a href="downloads.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Downloads</a>
+                <a href="custom-development.html" class="block px-3 py-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 font-semibold transition">Custom Development</a>
+                <a href="connect-us.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Connect Us</a>
+                <div class="pt-2">
+                    <a href="downloads.html" class="block w-full text-center px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-bold text-xs transition">
+                        Downloads
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dedicated Custom Development Page -->
+    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto relative z-10">
+        <!-- Live Date, Time, Timezone & Visitor Count Bar -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="liveDateDisplay" class="font-medium text-white">--</span>
+                <span id="liveTimeDisplay" class="font-mono text-cyan-400">--:--:--</span>
+                <span id="liveTzDisplay" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">TZ</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-slate-400">Visitors:</span>
+                <strong id="visitorCountDisplay" class="font-mono text-cyan-300">...</strong>
+            </div>
+        </div>
+
+        <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
+                    Custom Development
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold mb-2">Customer Development Application</h1>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+                    Pick an existing app as a base to customize, or start a fresh app from scratch. Your request goes straight to <strong class="text-white">Isuru Rathnayake</strong> via email.
+                </p>
+            </div>
+
+            <form id="customAppForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+                        <input type="text" id="reqName" required placeholder="e.g. Kasun Perera" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email / Phone *</label>
+                        <input type="text" id="reqContact" required placeholder="e.g. kasun@mail.com or 07X XXX XXXX" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Base App to Modify (Optional)</label>
+                        <select id="reqSample" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+                            <option value="None (Build a Brand New App)">None (Build a Brand New App)</option>
+                            <!-- App options populated automatically from app.js -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Project Type</label>
+                        <select id="reqType" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+                            <option value="Modify Selected App">Modify Selected App</option>
+                            <option value="Custom Windows Desktop App">Custom Windows Desktop App</option>
+                            <option value="Shop POS & Inventory System">Shop POS & Inventory System</option>
+                            <option value="Automation / Utility Tool">Automation / Utility Tool</option>
+                            <option value="Hardware / LED Controller">Hardware / LED Controller</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Expected Timeline / Budget (Optional)</label>
+                    <input type="text" id="reqTimeline" placeholder="e.g. Within 1–2 weeks / Startup budget" 
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Changes Needed / App Requirements *</label>
+                    <textarea id="reqDetails" rows="4" required placeholder="Tell us what changes you want on the chosen app (branding, features, fields, reports) or describe your new app idea..." 
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
+                    Send Customization / App Request via Email
+                </button>
+
+                <!-- Quick Copy Email & WhatsApp Helper -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-400">
+                    <span id="formStatusMsg" class="text-cyan-400 font-medium"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="copyRequestBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                            Copy Request Text
+                        </button>
+                        <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                            Copy Developer Email
+                        </button>
+                        <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold transition">
+                            Send via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```[span_3](start_span)[span_3](end_span)
+
+---
+
+### 5. `connect-us.html` (සම්පූර්ණ කෝඩ් එක)
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Us | aicodexa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Slow Abstract Network Background Layer -->
+    <div class="animated-bg" aria-hidden="true">
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        aicodexa
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" class="hover:text-cyan-400 transition">Home</a>
+                    <a href="downloads.html" class="hover:text-cyan-400 transition">Downloads</a>
+                    <a href="custom-development.html" class="hover:text-cyan-400 transition">Custom Development</a>
+                    <a href="connect-us.html" class="text-cyan-400 font-semibold transition">Connect Us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="shareHomeLink()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        Share
+                    </button>
+                    <a href="custom-development.html" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20">
+                        Order App
+                    </a>
+                    <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"
+                        class="md:hidden p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-3 border-t border-slate-800/80 space-y-1 text-sm font-medium text-slate-300">
+                <a href="index.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Home</a>
+                <a href="downloads.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Downloads</a>
+                <a href="custom-development.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Custom Development</a>
+                <a href="connect-us.html" class="block px-3 py-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 font-semibold transition">Connect Us</a>
+                <div class="pt-2">
+                    <a href="custom-development.html" class="block w-full text-center px-3.5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                        Order App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dedicated Connect Us Page -->
+    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto relative z-10">
+        <!-- Live Date, Time, Timezone & Visitor Count Bar -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="liveDateDisplay" class="font-medium text-white">--</span>
+                <span id="liveTimeDisplay" class="font-mono text-cyan-400">--:--:--</span>
+                <span id="liveTzDisplay" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">TZ</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-slate-400">Visitors:</span>
+                <strong id="visitorCountDisplay" class="font-mono text-cyan-300">...</strong>
+            </div>
+        </div>
+
+        <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
+                Connect Us
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold mb-3">Created & Maintained by Isuru Rathnayake</h1>
+            <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+                Welcome to <strong class="text-white">aicodexa</strong>. We build practical desktop tools and customize them for growing businesses, shops, and creators who want reliable software without heavy overhead.
+            </p>
+
+            <!-- Direct Mobile & Email Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-8">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Mobile Number</p>
+                    <a href="tel:+94772007740" class="text-lg font-mono font-bold text-cyan-400 hover:underline block mb-3">
+                        +94 77 2 007740
+                    </a>
+                    <button type="button" onclick="copyPhoneNumber()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                        Copy Mobile Number
+                    </button>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Email Address</p>
+                    <a href="mailto:dilan.96ghost@gmail.com" class="text-base sm:text-lg font-mono font-bold text-cyan-400 hover:underline block break-all mb-3">
+                        dilan.96ghost@gmail.com
+                    </a>
+                    <button type="button" onclick="copyDeveloperEmailDirect()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                        Copy Email Address
+                    </button>
+                </div>
+            </div>
+
+            <p id="connectStatusMsg" class="text-xs text-cyan-400 mb-6 min-h-[1rem]"></p>
+
+            <!-- Share & Navigation Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-3 text-sm">
+                <button type="button" onclick="shareHomeLink()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">
+                    Share Website Link
+                </button>
+                <a href="custom-development.html" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+                    Custom Development
+                </a>
+                <a href="downloads.html" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold transition">
+                    Downloads
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```[span_4](start_span)[span_4](end_span)
+
+---
+
+### 6. `sample-info.html` (සම්පූර්ණ කෝඩ් එක)
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Details & Screenshot | aicodexa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Slow Abstract Network Background Layer -->
+    <div class="animated-bg" aria-hidden="true">
+        <canvas id="networkCanvas" class="bg-network"></canvas>
+        <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        aicodexa
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="index.html" class="hover:text-cyan-400 transition">Home</a>
+                    <a href="downloads.html" class="hover:text-cyan-400 transition">Downloads</a>
+                    <a href="custom-development.html" class="hover:text-cyan-400 transition">Custom Development</a>
+                    <a href="connect-us.html" class="hover:text-cyan-400 transition">Connect Us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="shareHomeLink()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
+                        Share
+                    </button>
+                    <a href="downloads.html" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition">
+                        ← Downloads
+                    </a>
+                    <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"
+                        class="md:hidden p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-3 border-t border-slate-800/80 space-y-1 text-sm font-medium text-slate-300">
+                <a href="index.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Home</a>
+                <a href="downloads.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Downloads</a>
+                <a href="custom-development.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Custom Development</a>
+                <a href="connect-us.html" class="block px-3 py-2.5 rounded-xl hover:bg-slate-900 hover:text-cyan-400 transition">Connect Us</a>
+                <div class="pt-2">
+                    <a href="downloads.html" class="block w-full text-center px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-bold text-xs transition">
+                        ← Downloads
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main App Info Content -->
+    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
+        <!-- Live Date, Time, Timezone & Visitor Count Bar -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="liveDateDisplay" class="font-medium text-white">--</span>
+                <span id="liveTimeDisplay" class="font-mono text-cyan-400">--:--:--</span>
+                <span id="liveTzDisplay" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">TZ</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-slate-400">Visitors:</span>
+                <strong id="visitorCountDisplay" class="font-mono text-cyan-300">...</strong>
+            </div>
+        </div>
+
+        <div id="sampleInfoContainer" class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl">
+            <!-- Populated dynamically via app.js -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-8 px-4 text-center text-slate-500 text-sm relative z-10">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">aicodexa</strong>. All Rights Reserved. Owned & Developed by <strong class="text-cyan-400">Isuru Rathnayake</strong>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```[span_5](start_span)[span_5](end_span)
+
+---
+
+### 7. `style.css` (සම්පූර්ණ කෝඩ් එක)
+```css
+/* Custom Smooth Scroll & Glassmorphism */
+html {
+    scroll-behavior: smooth;
+}
+
+.glass-nav {
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.app-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.48));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.55);
+    box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.22);
+}
+
+.app-card.featured-card {
+    border-color: rgba(34, 211, 238, 0.32);
+    box-shadow: inset 0 1px 0 0 rgba(34, 211, 238, 0.16);
+}
+
+/* Slow Abstract Network Background */
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #030712 0%, #020617 100%);
+}
+
+.bg-network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.06) 0%, rgba(2, 6, 23, 0.85) 75%);
+    pointer-events: none;
+}
+
+/* Keep main sections & modal above background */
+body > nav,
+body > section,
+body > main,
+body > footer {
+    position: relative;
+}
+
+body > nav {
+    z-index: 50;
+}
+
+body > section,
+body > main,
+body > footer {
+    z-index: 1;
+}
+```[span_6](start_span)[span_6](end_span)
