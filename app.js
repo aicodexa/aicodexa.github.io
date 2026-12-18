@@ -112,6 +112,8 @@ const menuIconClose = document.getElementById('menuIconClose');
 
 let currentCategory = 'All';
 let currentSort = 'featured';
+let activeAppModalEl = null;
+let lastFocusedBeforeModal = null;
 
 const yearEl = document.getElementById('year');
 if (yearEl) {
@@ -412,6 +414,165 @@ function selectAppForCustomization(appName, appVersion, appId = null, redirectIf
     }
 }
 
+// ==========================================
+// App Popup Modal (Desktop + Mobile Sheet)
+// ==========================================
+function ensureAppModal() {
+    if (activeAppModalEl) return activeAppModalEl;
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'appQuickModal';
+    backdrop.className = 'app-modal-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.setAttribute('aria-labelledby', 'appModalTitle');
+
+    backdrop.innerHTML = `
+        <div class="app-modal-panel p-5 sm:p-7 text-slate-100" onclick="event.stopPropagation()">
+            <!-- Mobile drag indicator -->
+            <div class="sm:hidden w-11 h-1.5 rounded-full bg-slate-700 mx-auto mb-4"></div>
+
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="appModalBadge" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"></span>
+                        <span id="appModalMeta" class="text-xs text-slate-400 font-mono"></span>
+                    </div>
+                    <h2 id="appModalTitle" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
+                    <p id="appModalSub" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+                <button type="button" id="appModalCloseBtn" aria-label="Close popup"
+                    class="shrink-0 w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <p id="appModalDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5"></p>
+
+            <!-- Screenshot Preview -->
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 p-2.5 mb-5">
+                <img id="appModalImg" src="" alt="" class="w-full max-h-64 sm:max-h-80 object-contain rounded-xl bg-slate-900/60 mx-auto">
+                <div id="appModalImgFallback" class="hidden py-10 px-4 text-center rounded-xl border border-dashed border-slate-800 text-xs sm:text-sm text-slate-400"></div>
+            </div>
+
+            <!-- Highlights & Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2.5">Highlights</h3>
+                    <ul id="appModalChangelog" class="text-xs sm:text-sm text-slate-300 space-y-1.5"></ul>
+                </div>
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-slate-300 space-y-1.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Build Info</h3>
+                    <p><span class="text-slate-500">Platform:</span> <span id="appModalPlatform"></span></p>
+                    <p><span class="text-slate-500">Note:</span> <span id="appModalSha"></span></p>
+                    <p><span class="text-slate-500">Local Stats:</span> <span id="appModalStats" class="font-mono text-cyan-400"></span></p>
+                </div>
+            </div>
+
+            <!-- Sticky Action Bar -->
+            <div class="sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-slate-950 via-slate-950/95 to-transparent flex flex-col sm:flex-row gap-2.5">
+                <a id="appModalDownloadBtn" href="#" download
+                    class="flex-1 py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm text-center transition">
+                    Download
+                </a>
+                <button type="button" id="appModalCustomizeBtn"
+                    class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm transition">
+                    Customize
+                </button>
+                <a id="appModalFullPageBtn" href="#"
+                    class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm text-center transition">
+                    Full Page →
+                </a>
+            </div>
+        </div>
+    `;
+
+    backdrop.addEventListener('click', closeAppPopup);
+    backdrop.querySelector('#appModalCloseBtn').addEventListener('click', closeAppPopup);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeAppModalEl && activeAppModalEl.classList.contains('is-open')) {
+            closeAppPopup();
+        }
+    });
+
+    document.body.appendChild(backdrop);
+    activeAppModalEl = backdrop;
+    return backdrop;
+}
+
+function openAppPopup(appId) {
+    const app = myApps.find(a => a.id === appId);
+    if (!app) return;
+
+    const modal = ensureAppModal();
+    const stats = getAppStats(app.id);
+    const dlUrl = getDownloadUrl(app);
+
+    lastFocusedBeforeModal = document.activeElement;
+
+    modal.querySelector('#appModalBadge').textContent = `${app.badge}${app.featured ? ' • Latest' : ''}`;
+    modal.querySelector('#appModalMeta').textContent = `${app.version} • ${app.size}`;
+    modal.querySelector('#appModalTitle').textContent = app.name;
+    modal.querySelector('#appModalSub').textContent = `${app.category} • Added ${app.releaseDate}`;
+    modal.querySelector('#appModalDesc').textContent = app.description;
+    modal.querySelector('#appModalPlatform').textContent = app.platform;
+    modal.querySelector('#appModalSha').textContent = app.sha256 || 'Ready Build';
+    modal.querySelector('#appModalStats').textContent = `⬇ ${stats.downloads} • 🛠 ${stats.customizes}`;
+
+    const img = modal.querySelector('#appModalImg');
+    const fallback = modal.querySelector('#appModalImgFallback');
+    if (app.screenshot) {
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        img.src = app.screenshot;
+        img.alt = `${app.name} Screenshot`;
+        img.onerror = () => {
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            fallback.textContent = `Screenshot not found at ${app.screenshot}`;
+        };
+    } else {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        fallback.textContent = 'No screenshot configured for this build.';
+    }
+
+    const listEl = modal.querySelector('#appModalChangelog');
+    listEl.innerHTML = (app.changelog || [])
+        .map(item => `<li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">•</span><span>${escapeHtml(item)}</span></li>`)
+        .join('') || '<li>Ready to download or customize.</li>';
+
+    const dlBtn = modal.querySelector('#appModalDownloadBtn');
+    dlBtn.href = dlUrl;
+    dlBtn.textContent = `Download (${app.size})`;
+    dlBtn.onclick = (ev) => handleAppDownload(ev, app.id);
+
+    const custBtn = modal.querySelector('#appModalCustomizeBtn');
+    custBtn.onclick = () => {
+        closeAppPopup();
+        selectAppForCustomization(app.name, app.version, app.id, true);
+    };
+
+    modal.querySelector('#appModalFullPageBtn').href = getInfoUrl(app.id);
+
+    document.body.style.overflow = 'hidden';
+    modal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+    modal.querySelector('#appModalCloseBtn').focus();
+}
+
+function closeAppPopup() {
+    if (!activeAppModalEl) return;
+    activeAppModalEl.classList.remove('is-open');
+    activeAppModalEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+    }
+}
+
 // Featured / Latest Banner Render
 function renderLatestBanner() {
     const featuredApp = myApps.find(a => a.featured) || myApps[0];
@@ -436,7 +597,10 @@ function buildAppCard(app) {
     const dlUrl = getDownloadUrl(app);
     const infoUrl = getInfoUrl(app.id);
     const card = document.createElement('div');
-    card.className = `app-card ${app.featured ? 'featured-card' : ''} border border-slate-800 rounded-2xl p-6 flex flex-col justify-between`;
+    card.className = `app-card app-card-clickable ${app.featured ? 'featured-card' : ''} border border-slate-800 rounded-2xl p-6 flex flex-col justify-between`;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Open ${app.name} details popup`);
 
     card.innerHTML = `
         <div>
@@ -473,6 +637,20 @@ function buildAppCard(app) {
             </div>
         </div>
     `;
+
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        openAppPopup(app.id);
+    });
+
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('a, button')) return;
+            e.preventDefault();
+            openAppPopup(app.id);
+        }
+    });
+
     return card;
 }
 
