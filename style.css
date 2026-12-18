@@ -1,11 +1,14 @@
 /* Custom Smooth Scroll & Glassmorphism */
 html {
     scroll-behavior: smooth;
+    background-color: #020617;
+    overscroll-behavior-y: none;
 }
 
 body {
-    background-color: transparent;
+    background-color: #020617;
     overflow-x: hidden;
+    overscroll-behavior-y: none;
 }
 
 .glass-nav {
