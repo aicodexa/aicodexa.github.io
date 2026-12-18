@@ -30,6 +30,10 @@ body {
     box-shadow: inset 0 1px 0 0 rgba(34, 211, 238, 0.16);
 }
 
+.app-card-clickable {
+    cursor: pointer;
+}
+
 /* Slow Abstract Network Background */
 .animated-bg {
     position: fixed;
@@ -67,4 +71,63 @@ body > main,
 body > footer {
     position: relative;
     z-index: 10;
+}
+
+/* App Popup Modal (Desktop Center / Mobile Bottom Sheet) */
+.app-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.app-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.app-modal-panel {
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.98));
+    border: 1px solid rgba(51, 65, 85, 0.9);
+    border-bottom: none;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -16px 50px rgba(0, 0, 0, 0.65);
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-modal-backdrop.is-open .app-modal-panel {
+    transform: translateY(0);
+}
+
+@media (min-width: 640px) {
+    .app-modal-backdrop {
+        align-items: center;
+        padding: 24px;
+    }
+
+    .app-modal-panel {
+        max-width: 680px;
+        max-height: 86vh;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.9);
+        border-radius: 24px;
+        transform: translateY(16px) scale(0.97);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .app-modal-backdrop.is-open .app-modal-panel {
+        transform: translateY(0) scale(1);
+    }
 }
