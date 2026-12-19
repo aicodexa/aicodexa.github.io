@@ -15,12 +15,12 @@ const myApps = [
     {
         {
     id: 1,
-    name: "My App",
+    name: "MY_SHOP_POS_DEMO",
     category: "Windows Tools",
     version: "v1.0.0",
     releaseDate: "2026-12-19",
-    size: "30.0 MB",
-    platform: "Windows 10/11 (64-bit)",
+    size: "16.0 MB",
+    platform: "Windows 10/11 (64/32-bit)",
     badge: "Download",
     featured: true,
     latestOnHome: true,
