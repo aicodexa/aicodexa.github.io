@@ -13,71 +13,24 @@ const homeLatestLimit = 3; // මුල් පිටුවේ පෙන්වන
 // ==========================================
 const myApps = [
     {
-        id: 1,
-        name: "AI Video Grabber",
-        category: "AI & Media",
-        version: "v1.2.0",
-        releaseDate: "2026-12-10",
-        size: "24.5 MB",
-        platform: "Windows 10/11 (64-bit)",
-        badge: "Download",
-        featured: true,
-        latestOnHome: true,
-        screenshot: "apps/screens/ai_vidgrab.png",
-        description: "Multi-quality video downloader desktop build. Ready to download or customize with your brand, presets, or extra features.",
-        downloadLink: "apps/ai_vidgrab.zip",
-        mirrorLink: "",
-        changelog: [
-            "4K & 1080p MP4 merge workflow",
-            "Clean dark desktop interface ready to rebrand",
-            "Customizable download folder & rules"
-        ],
-        sha256: "Ready Build • Customizable"
-    },
-    {
-        id: 2,
-        name: "Smart POS System",
-        category: "Windows Tools",
-        version: "v2.0.1",
-        releaseDate: "2026-12-01",
-        size: "42.0 MB",
-        platform: "Windows (64-bit)",
-        badge: "Download",
-        featured: false,
-        latestOnHome: true,
-        screenshot: "apps/screens/smart_pos.png",
-        description: "Retail shop POS & stock build. We can tailor fields, receipts, discounts, and reports for your shop.",
-        downloadLink: "apps/smart_pos.zip",
-        mirrorLink: "",
-        changelog: [
-            "Billing & item lookup screen",
-            "Customizable receipt header & layout",
-            "Adaptable to retail, hardware, or mini-mart"
-        ],
-        sha256: "Ready Build • Tailorable"
-    },
-    {
-        id: 3,
-        name: "LED Controller Pro",
-        category: "Hardware & LED",
-        version: "v1.0.5",
-        releaseDate: "2026-11-22",
-        size: "18.2 MB",
-        platform: "Windows / Arduino",
-        badge: "Download",
-        featured: false,
-        latestOnHome: true,
-        screenshot: "apps/screens/led_controller.png",
-        description: "Desktop controller for addressable LED strips & hardware cues. Customizable for your exact pin/strip setup.",
-        downloadLink: "apps/led_controller.zip",
-        mirrorLink: "",
-        changelog: [
-            "COM port & animation preview",
-            "Customizable strip count & effects",
-            "Great base for event/display setups"
-        ],
-        sha256: "Ready Build • Customizable"
-    }
+        {
+    id: 1,
+    name: "My App",
+    category: "Windows Tools",
+    version: "v1.0.0",
+    releaseDate: "2026-12-19",
+    size: "30.0 MB",
+    platform: "Windows 10/11 (64-bit)",
+    badge: "Download",
+    featured: true,
+    latestOnHome: true,
+    screenshot: "apps/screens/MyApp.png",
+    description: "Short app description.",
+    downloadLink: "sha256:90bb57d05f3a16e1e0793172d7b5845980da6adfa20e1cb26a73ab73a518e6ac",
+    mirrorLink: "",
+    changelog: ["First release"],
+    sha256: "Ready Build"
+}
 ];
 
 // ==========================================
