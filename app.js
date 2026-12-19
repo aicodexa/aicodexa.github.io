@@ -13,26 +13,28 @@ const homeLatestLimit = 3; // මුල් පිටුවේ පෙන්වන
 // ==========================================
 const myApps = [
     {
-        {
-    id: 1,
-    name: "MY_SHOP_POS_DEMO",
-    category: "Windows Tools",
-    version: "v1.0.0",
-    releaseDate: "2026-12-19",
-    size: "16.0 MB",
-    platform: "Windows 10/11 (64/32-bit)",
-    badge: "Download",
-    featured: true,
-    latestOnHome: true,
-    screenshot: "apps/screens/MyApp.png",
-    description: "Short app description.",
-    downloadLink: "sha256:90bb57d05f3a16e1e0793172d7b5845980da6adfa20e1cb26a73ab73a518e6ac",
-    mirrorLink: "",
-    changelog: ["First release"],
-    sha256: "Ready Build"
-}
+        id: 1,
+        name: "MY_SHOP_POS_DEMO",
+        category: "Windows Tools",
+        version: "v1.0.0",
+        releaseDate: "2026-12-19",
+        size: "16.0 MB",
+        platform: "Windows 10/11 (64/32-bit)",
+        badge: "Download",
+        featured: true,
+        latestOnHome: true,
+        screenshot: "apps/screens/MyApp.png",
+        description: "Point of Sale (POS) demo application with login, barcode/search billing, 80mm receipt support, and sales report.",
+        downloadLink: "https://github.com/aicodexa/aicodexa.github.io/releases/download/v1.0.0/MY_SHOP_POS_DEMO.zip",
+        mirrorLink: "",
+        changelog: [
+            "First release",
+            "POS login & billing screen",
+            "80mm paper option & Sales Report"
+        ],
+        sha256: "sha256:90bb57d05f3a16e1e0793172d7b5845980da6adfa20e1cb26a73ab73a518e6ac"
+    }
 ];
-
 // ==========================================
 // පහත කෝඩ් වෙනස් කිරීමට අවශ්‍ය නැත
 // ==========================================
