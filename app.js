@@ -23,7 +23,7 @@ const myApps = [
         badge: "Download",
         featured: true,
         latestOnHome: true,
-        screenshot: "apps/screens/my_shop_pos_demo.png",
+        screenshot: "apps/screens/pos_2.png",
         description: "Point of Sale (POS) demo application with login, barcode/search billing, 80mm receipt support, and sales report.",
         downloadLink: "https://github.com/aicodexa/aicodexa.github.io/releases/download/v1.0.0/MY_SHOP_POS_DEMO.zip",
         mirrorLink: "",
