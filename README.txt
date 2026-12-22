@@ -10,5 +10,5 @@ Created & Owned by: Isuru Rathnayake
    - sample-info.html
    - style.css
    - app.js
-   - apps/ (folder for your desktop software .zip/.exe files)
-3. Upload all these files to your GitHub repository (e.g. aicodex.github.io) to host live!
+   - apps/ (folder for your desktop software .zip/.exe files and screens/)
+3. Upload all these files to your GitHub repository (e.g. aicodexa.github.io) to host live!
