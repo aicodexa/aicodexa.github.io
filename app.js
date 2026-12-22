@@ -23,7 +23,7 @@ const myApps = [
         badge: "Download",
         featured: true,
         latestOnHome: true,
-        screenshot: "apps/screens/pos_2.png",
+        screenshot: "apps/screens/my_shop_pos_demo.png",
         description: "Point of Sale (POS) demo application with login, barcode/search billing, 80mm receipt support, and sales report.",
         downloadLink: "https://github.com/aicodexa/aicodexa.github.io/releases/download/v1.0.0/MY_SHOP_POS_DEMO.zip",
         mirrorLink: "",
@@ -132,6 +132,15 @@ function escapeHtml(str) {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+}
+
+function isSafeUrl(urlStr) {
+    const trimmed = String(urlStr || "").trim();
+    if (!trimmed || trimmed === "#") return false;
+    if (/^(https?:\/\/|apps\/|\.?\/)/i.test(trimmed) && !/^(javascript|data|vbscript):/i.test(trimmed)) {
+        return true;
+    }
+    return false;
 }
 
 function parseSizeToMb(sizeStr) {
@@ -283,8 +292,10 @@ function recordAppAction(appId, actionType) {
 }
 
 function getDownloadUrl(app) {
-    if (app.downloadLink && app.downloadLink.trim() !== "") return app.downloadLink.trim();
-    if (app.mirrorLink && app.mirrorLink.trim() !== "") return app.mirrorLink.trim();
+    const primary = app.downloadLink && app.downloadLink.trim();
+    if (isSafeUrl(primary)) return primary;
+    const mirror = app.mirrorLink && app.mirrorLink.trim();
+    if (isSafeUrl(mirror)) return mirror;
     return "#";
 }
 
@@ -298,8 +309,8 @@ function handleAppDownload(event, appId) {
     const targetUrl = getDownloadUrl(app);
     if (targetUrl === "#") {
         event.preventDefault();
-        if (downloadStatusMsg) downloadStatusMsg.textContent = "No download link configured for this item yet.";
-        setFormStatus("No download link configured for this item yet.");
+        if (downloadStatusMsg) downloadStatusMsg.textContent = "No valid download link configured for this item yet.";
+        setFormStatus("No valid download link configured for this item yet.");
         return;
     }
     recordAppAction(appId, "download");
@@ -485,7 +496,7 @@ function openAppPopup(appId) {
 
     const img = modal.querySelector('#appModalImg');
     const fallback = modal.querySelector('#appModalImgFallback');
-    if (app.screenshot) {
+    if (app.screenshot && isSafeUrl(app.screenshot)) {
         img.classList.remove('hidden');
         fallback.classList.add('hidden');
         img.src = app.screenshot;
@@ -539,7 +550,7 @@ function closeAppPopup() {
 function renderLatestBanner() {
     const featuredApp = myApps.find(a => a.featured) || myApps[0];
     if (!featuredApp || !latestBanner) return;
-    const dlUrl = getDownloadUrl(featuredApp);
+    const dlUrl = escapeHtml(getDownloadUrl(featuredApp));
     latestBanner.innerHTML = `
         <div class="flex items-center gap-3">
             <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 text-xs font-bold">NEW</span>
@@ -556,8 +567,8 @@ function renderLatestBanner() {
 
 function buildAppCard(app) {
     const stats = getAppStats(app.id);
-    const dlUrl = getDownloadUrl(app);
-    const infoUrl = getInfoUrl(app.id);
+    const dlUrl = escapeHtml(getDownloadUrl(app));
+    const infoUrl = escapeHtml(getInfoUrl(app.id));
     const card = document.createElement('div');
     card.className = `app-card app-card-clickable ${app.featured ? 'featured-card' : ''} border border-slate-800 rounded-2xl p-6 flex flex-col justify-between`;
     card.setAttribute('tabindex', '0');
@@ -698,16 +709,16 @@ function renderSampleInfoPage() {
     document.title = `${app.name} | Download Info & Screenshot • aicodexa`;
 
     const stats = getAppStats(app.id);
-    const dlUrl = getDownloadUrl(app);
+    const dlUrl = escapeHtml(getDownloadUrl(app));
     const changesHtml = (app.changelog || [])
         .map(item => `<li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold">•</span><span>${escapeHtml(item)}</span></li>`)
         .join('');
 
-    const screenshotSrc = app.screenshot ? escapeHtml(app.screenshot) : "";
+    const screenshotSrc = (app.screenshot && isSafeUrl(app.screenshot)) ? escapeHtml(app.screenshot) : "";
     const otherAppsHtml = myApps
         .filter(item => item.id !== app.id)
         .map(item => `
-            <a href="${getInfoUrl(item.id)}" class="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 transition">
+            <a href="${escapeHtml(getInfoUrl(item.id))}" class="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 transition">
                 ${escapeHtml(item.name)} (${escapeHtml(item.version)}) →
             </a>
         `)
@@ -742,7 +753,7 @@ function renderSampleInfoPage() {
                     <p class="text-cyan-400 font-mono text-xs uppercase tracking-wider mb-2">Screenshot Preview Placeholder</p>
                     <h3 class="text-xl font-bold text-white mb-2">${escapeHtml(app.name)}</h3>
                     <p class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto">
-                        Add an image at <code class="text-cyan-300">${screenshotSrc || "apps/screens/app.png"}</code> to display the live app screenshot here automatically.
+                        Add an image at <code class="text-cyan-300">${screenshotSrc || "apps/screens/my_shop_pos_demo.png"}</code> to display the live app screenshot here automatically.
                     </p>
                 </div>
             </div>
