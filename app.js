@@ -23,7 +23,7 @@ const myApps = [
         badge: "Download",
         featured: true,
         latestOnHome: true,
-        screenshot: "apps/screens/pos_2.png",
+        screenshot: "apps/screens/my_shop_pos_demo.png",
         description: "Point of Sale (POS) demo application with login, barcode/search billing, 80mm receipt support, and sales report.",
         downloadLink: "https://github.com/aicodexa/aicodexa.github.io/releases/download/v1.0.0/MY_SHOP_POS_DEMO.zip",
         mirrorLink: "",
@@ -32,7 +32,7 @@ const myApps = [
             "POS login & billing screen",
             "80mm paper option & Sales Report"
         ],
-        sha256: "sha256:90bb57d05f3a16e1e0793172d7b5845980da6adfa20e1cb26a73ab73a518e6ac"
+        sha256: "Offline POS • Ready to use"
     }
 ];
 // ==========================================
@@ -417,10 +417,10 @@ function ensureAppModal() {
                     <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2.5">Highlights</h3>
                     <ul id="appModalChangelog" class="text-xs sm:text-sm text-slate-300 space-y-1.5"></ul>
                 </div>
-                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-slate-300 space-y-1.5 min-w-0">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Build Info</h3>
-                    <p><span class="text-slate-500">Platform:</span> <span id="appModalPlatform"></span></p>
-                    <p><span class="text-slate-500">Note:</span> <span id="appModalSha"></span></p>
+                    <p class="break-words"><span class="text-slate-500">Platform:</span> <span id="appModalPlatform"></span></p>
+                    <p class="break-words"><span class="text-slate-500">Note:</span> <span id="appModalSha"></span></p>
                     <p><span class="text-slate-500">Local Stats:</span> <span id="appModalStats" class="font-mono text-cyan-400"></span></p>
                 </div>
             </div>
@@ -472,8 +472,15 @@ function openAppPopup(appId) {
     modal.querySelector('#appModalTitle').textContent = app.name;
     modal.querySelector('#appModalSub').textContent = `${app.category} • Added ${app.releaseDate}`;
     modal.querySelector('#appModalDesc').textContent = app.description;
-    modal.querySelector('#appModalPlatform').textContent = app.platform;
-    modal.querySelector('#appModalSha').textContent = app.sha256 || 'Ready Build';
+
+    const platformEl = modal.querySelector('#appModalPlatform');
+    platformEl.textContent = app.platform;
+    platformEl.className = 'break-words';
+
+    const shaEl = modal.querySelector('#appModalSha');
+    shaEl.textContent = app.sha256 || 'Ready Build';
+    shaEl.className = 'font-mono text-xs text-slate-300 break-all';
+
     modal.querySelector('#appModalStats').textContent = `⬇ ${stats.downloads} • 🛠 ${stats.customizes}`;
 
     const img = modal.querySelector('#appModalImg');
@@ -748,12 +755,12 @@ function renderSampleInfoPage() {
                 <ul class="text-sm text-slate-300 space-y-2">${changesHtml}</ul>
             </div>
 
-            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between min-w-0">
                 <div>
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Download & Build Info</h2>
                     <div class="space-y-2 text-sm text-slate-300">
-                        <p><span class="text-slate-500">Platform:</span> ${escapeHtml(app.platform)}</p>
-                        <p><span class="text-slate-500">Build Note:</span> ${escapeHtml(app.sha256)}</p>
+                        <p class="break-words"><span class="text-slate-500">Platform:</span> ${escapeHtml(app.platform)}</p>
+                        <p class="break-all"><span class="text-slate-500">Build Note:</span> <span class="font-mono text-xs">${escapeHtml(app.sha256)}</span></p>
                         <p><span class="text-slate-500">Local Downloads:</span> <strong class="font-mono text-cyan-400">${stats.downloads}</strong></p>
                         <p><span class="text-slate-500">Customize Clicks:</span> <strong class="font-mono text-cyan-400">${stats.customizes}</strong></p>
                     </div>
